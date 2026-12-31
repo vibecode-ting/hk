@@ -1,0 +1,297 @@
+{
+  "brand": {
+    "name": "Hack N Klick Tech",
+    "badge": "HK Tech",
+    "tagline": "Engineering collective · Yangon"
+  },
+  "nav": {
+    "services": "Services",
+    "engagement": "Engagement Models",
+    "team": "Our Engineers",
+    "bookDemo": "Book Demo",
+    "contact": "Contact",
+    "bookConsulting": "Book Consulting",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "mainNav": "Main navigation",
+    "toggleTheme": "Toggle light / dark theme",
+    "switchToLight": "Switch to light mode",
+    "switchToDark": "Switch to dark mode",
+    "language": "Language",
+    "skipToContent": "Skip to content",
+    "home": "Hack N Klick Tech — home"
+  },
+  "hero": {
+    "eyebrow": "Engineering collective · Yangon, Myanmar",
+    "title": "One engineering team for every layer of your IT.",
+    "subtitle": "Hack N Klick Tech is a Yangon-based collective of engineers covering hardware, infrastructure, telecom and software — delivered on-site or remotely across Yangon and Myanmar.",
+    "ctaQuote": "Request a Service / Quote",
+    "ctaBook": "Book Demo & Consulting",
+    "highlights": {
+      "onsiteRemote": "On-Site & Remote",
+      "doorToDoor": "Door-to-Door Dispatch",
+      "b2b": "B2B Projects & Tenders",
+      "softwareTraining": "Custom Software & Training"
+    },
+    "panelTitle": "Coverage map",
+    "panelStatus": "Taking new projects",
+    "pillars": {
+      "hardware": "Hardware",
+      "infrastructure": "Infrastructure",
+      "telecom": "Telecom",
+      "software": "Software",
+      "field": "On-Site / Remote IT"
+    },
+    "pillarsDesc": {
+      "hardware": "Workstations, servers, repairs",
+      "infrastructure": "Networks, fiber, CCTV",
+      "telecom": "PABX, VoIP, intercoms",
+      "software": "Custom apps & automation",
+      "field": "Dispatch & online support"
+    }
+  },
+  "services": {
+    "eyebrow": "What we do",
+    "title": "Full-stack IT services, one accountable team",
+    "subtitle": "From a single office router to a multi-site tender — pick a service and tell us what you need. We reply with a clear plan and quote.",
+    "filtersLabel": "Filter services by category",
+    "filters": {
+      "all": "All",
+      "infrastructure": "Infrastructure & Telecom",
+      "security": "Security & Hardware",
+      "software": "Software & Training",
+      "projects": "Projects & Consulting"
+    },
+    "requestCta": "Request this service",
+    "items": {
+      "networking": {
+        "title": "Networking Solutions",
+        "description": "LAN/WAN design, enterprise Wi-Fi, structured cabling and firewall configuration."
+      },
+      "fiber": {
+        "title": "Fiber Optic Deployment",
+        "description": "Fusion splicing, OTDR testing, backbone cabling and ongoing maintenance."
+      },
+      "pabx": {
+        "title": "PABX & IP Telecom",
+        "description": "VoIP and IP-PBX setup, intercom systems and complete office telephony."
+      },
+      "cctv": {
+        "title": "CCTV & Surveillance",
+        "description": "IP and analog camera installation, NVR setup and remote mobile viewing."
+      },
+      "software": {
+        "title": "Software Development",
+        "description": "Custom web and business apps, workflow automation and system integration."
+      },
+      "hardware": {
+        "title": "Hardware Supply & Maintenance",
+        "description": "Workstations, servers, troubleshooting and hardware upgrades."
+      },
+      "onsite": {
+        "title": "Door-to-Door & On-Site Service",
+        "description": "Rapid field technician dispatch to your door across Yangon."
+      },
+      "remote": {
+        "title": "Remote Technical Support",
+        "description": "Fast online troubleshooting plus server and software diagnostics."
+      },
+      "consulting": {
+        "title": "Tech Consulting",
+        "description": "IT architecture planning, system audits and digital transformation roadmaps."
+      },
+      "projects": {
+        "title": "Project Delivery & IT Tenders",
+        "description": "Turnkey project execution, BOQ / RFP preparation and B2B or government tender support."
+      },
+      "installation": {
+        "title": "Installation & Commissioning",
+        "description": "End-to-end physical and software setup, tested and handed over."
+      },
+      "training": {
+        "title": "IT Training & Workshops",
+        "description": "Practical team training in coding, networking and system administration."
+      }
+    }
+  },
+  "engagement": {
+    "eyebrow": "How we work",
+    "title": "Engagement models that fit your operation",
+    "subtitle": "Choose the level of involvement that matches your team, budget and timeline.",
+    "items": {
+      "door": {
+        "title": "Door-to-Door Dispatch",
+        "description": "A technician is sent to your location for repairs, installs and quick fixes."
+      },
+      "sla": {
+        "title": "On-Site & Remote SLA",
+        "description": "Agreed response times with a mix of remote monitoring and on-site visits."
+      },
+      "turnkey": {
+        "title": "Turnkey Projects & Tenders",
+        "description": "We scope, quote, deliver and hand over — including BOQ and tender documents."
+      },
+      "consult": {
+        "title": "1-on-1 / Corporate Consulting",
+        "description": "Architecture reviews, audits and advice for individuals and organizations."
+      }
+    }
+  },
+  "team": {
+    "eyebrow": "The engineers",
+    "title": "Meet our tech engineers",
+    "subtitle": "Four core pillars, each with a named owner — so you always know who is accountable for your project.",
+    "accountableFor": "Accountable for",
+    "coreSkills": "Core tech & skills",
+    "photoAlt": "Portrait of {name}"
+  },
+  "form": {
+    "eyebrow": "Get in touch",
+    "title": "Request a service, quote or demo",
+    "subtitle": "Tell us what you need. An engineer will contact you — usually the same business day.",
+    "tabsLabel": "Form type",
+    "tabs": {
+      "service": "Service / Project / Tender Inquiry",
+      "booking": "Book Demo / Tech Consulting"
+    },
+    "requestedService": "Requested service",
+    "clearService": "Clear",
+    "fields": {
+      "name": "Full name",
+      "phone": "Phone number",
+      "email": "Email address",
+      "company": "Company / Organization",
+      "location": "Township / Location",
+      "topics": "Requirement topics",
+      "topicsHint": "Select at least one",
+      "mode": "Service delivery mode",
+      "consultType": "Consultation type",
+      "date": "Preferred date",
+      "slot": "Preferred time slot",
+      "format": "Meeting format",
+      "message": "Project / requirement details"
+    },
+    "placeholders": {
+      "name": "e.g. Aung Aung",
+      "phone": "09xxxxxxxxx or +959xxxxxxxxx",
+      "email": "name@company.com",
+      "company": "Optional",
+      "location": "Mayangone, Yangon",
+      "message": "Describe what you need: number of sites or users, current setup, timeline, budget range…"
+    },
+    "optional": "optional",
+    "required": "required",
+    "topics": {
+      "consulting": "Tech Consulting",
+      "cctv": "CCTV Installation",
+      "networking": "Networking",
+      "fiber": "Fiber Optic",
+      "pabx": "PABX / IP Telecom",
+      "software": "Software Development",
+      "hardware": "Hardware & Repair",
+      "onsite": "Door-to-Door / On-Site Support",
+      "remote": "Remote Support",
+      "tender": "Project / Tender Inquiry",
+      "training": "IT Training",
+      "other": "Other"
+    },
+    "modes": {
+      "onsite": "On-Site / Door-to-Door",
+      "remote": "Remote",
+      "project": "Project / Tender",
+      "unsure": "Not Sure Yet"
+    },
+    "consultTypes": {
+      "demo": "Live Product / System Demo",
+      "architecture": "Architecture / IT Consulting",
+      "survey": "Site Survey Request"
+    },
+    "slots": {
+      "morning": "Morning 9AM-12PM",
+      "afternoon": "Afternoon 1PM-4PM",
+      "evening": "Evening 4PM-6PM"
+    },
+    "formats": {
+      "onsite": "On-Site Visit",
+      "video": "Online Video Call",
+      "phone": "Phone Call"
+    },
+    "errors": {
+      "name": "Please enter your full name.",
+      "phoneRequired": "Please enter your phone number.",
+      "phoneInvalid": "Enter a valid Myanmar mobile number, e.g. 09786579514 or +959786579514.",
+      "emailInvalid": "Please enter a valid email address.",
+      "topics": "Select at least one requirement topic.",
+      "mode": "Please choose a service delivery mode.",
+      "message": "Please describe your project or requirement.",
+      "consultType": "Please choose a consultation type.",
+      "date": "Please choose a preferred date (today or later).",
+      "slot": "Please choose a time slot.",
+      "format": "Please choose a meeting format.",
+      "fixErrors": "Please fix the highlighted fields and try again."
+    },
+    "submitService": "Send request",
+    "submitBooking": "Book consultation",
+    "submitting": "Sending…",
+    "privacy": "We only use your details to respond to this request.",
+    "success": {
+      "title": "Request received — thank you!",
+      "description": "An HK Tech engineer will contact you on the number you provided. For anything urgent, call us directly.",
+      "summary": "Your submission",
+      "newRequest": "Send another request"
+    },
+    "fallback": {
+      "title": "Almost there — please contact us directly",
+      "description": "Online submission isn't available right now, so your request has not been sent yet. Reach us directly with the details below and we'll respond quickly.",
+      "errorDescription": "We couldn't send your request online just now. Nothing was lost — please contact us directly with the details below.",
+      "callUs": "Call {phone}",
+      "emailUs": "Email us this request",
+      "copy": "Copy summary",
+      "copied": "Copied!",
+      "back": "Edit request"
+    },
+    "summary": {
+      "type": "Type",
+      "typeService": "Service request",
+      "typeBooking": "Demo / consulting booking",
+      "name": "Name",
+      "phone": "Phone",
+      "email": "Email",
+      "company": "Company",
+      "location": "Location",
+      "service": "Service",
+      "topics": "Topics",
+      "mode": "Delivery",
+      "consultType": "Consultation",
+      "schedule": "Schedule",
+      "format": "Format",
+      "message": "Details"
+    }
+  },
+  "contact": {
+    "eyebrow": "Contact",
+    "title": "Visit or reach us directly",
+    "subtitle": "Based in Mayangone Township, Yangon — serving clients across Myanmar.",
+    "addressLabel": "Address",
+    "phoneLabel": "Phone",
+    "emailLabel": "Email",
+    "openMap": "Open in Google Maps",
+    "mapTitle": "Map of Mayangone Township, Yangon",
+    "callNow": "Call now",
+    "sendEmail": "Send email"
+  },
+  "footer": {
+    "quickLinks": "Quick links",
+    "contactTitle": "Contact",
+    "about": "A Yangon-based group of technology engineers delivering IT infrastructure, telecom, software, field support, project tenders and training.",
+    "rights": "All rights reserved.",
+    "note": "Available in English and Burmese. Light and dark themes follow your device — switch anytime from the top bar.",
+    "backToTop": "Back to top"
+  },
+  "mobileBar": {
+    "label": "Quick actions",
+    "call": "Call",
+    "inquiry": "Inquiry",
+    "book": "Book"
+  }
+}
