@@ -28,9 +28,28 @@ jobs:
 
       - run: npm ci
 
+      # Until a custom domain is set in Settings → Pages, the site lives at
+      # https://<user>.github.io/<repo>/ and needs that sub-path as its base.
+      # Once you set the custom domain (hk.myanmardev.com) the base becomes "/" automatically.
+      - name: Detect base path
+        id: base
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          CNAME=$(gh api "repos/${{ github.repository }}/pages" --jq '.cname // ""' 2>/dev/null || true)
+          if [ -n "$CNAME" ]; then
+            echo "Custom domain detected: $CNAME → base /"
+            echo "base=/" >> "$GITHUB_OUTPUT"
+          else
+            REPO="${GITHUB_REPOSITORY#*/}"
+            echo "No custom domain yet → base /$REPO/"
+            echo "base=/$REPO/" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Build
         run: npm run build
         env:
+          VITE_BASE: ${{ steps.base.outputs.base }}
           # Set as a repository *variable* (Settings → Secrets and variables → Actions → Variables).
           # A repository secret with the same name is used as a fallback.
           VITE_TELEGRAM_WORKER_URL: ${{ vars.VITE_TELEGRAM_WORKER_URL || secrets.VITE_TELEGRAM_WORKER_URL }}

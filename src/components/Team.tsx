@@ -10,6 +10,9 @@ const accents: Record<TeamAccent, { avatar: string; bar: string }> = {
   amber: { avatar: "bg-amber-100 text-amber-800 dark:bg-amber-900 dark:text-amber-100", bar: "bg-amber-500" },
 };
 
+/** Photos are given as "/team/x.jpg" (public folder); prefix the deploy base path if there is one. */
+const photoUrl = (p: string) => (p.startsWith("/") ? import.meta.env.BASE_URL + p.slice(1) : p);
+
 function initials(name: string) {
   return name
     .split(/\s+/)
@@ -28,7 +31,7 @@ function Avatar({ member, alt }: { member: TeamMember; alt: string }) {
     >
       {showPhoto ? (
         <img
-          src={member.photo}
+          src={photoUrl(member.photo!)}
           alt={alt}
           loading="lazy"
           onError={() => setFailed(true)}

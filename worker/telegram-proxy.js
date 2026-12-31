@@ -1,7 +1,7 @@
 /**
  * HK Tech — Telegram relay (Cloudflare Worker)
  *
- * Receives JSON form submissions from https://hacknklick.myanmardev.com and forwards them
+ * Receives JSON form submissions from https://hk.myanmardev.com and forwards them
  * to a Telegram chat via the Bot API, so the bot token never appears in frontend code.
  *
  * Required secrets (never commit them):
@@ -11,7 +11,12 @@
  * See worker/README.md for setup.
  */
 
-const ALLOWED_ORIGINS = ["https://hacknklick.myanmardev.com", "http://localhost:5173"];
+const ALLOWED_ORIGINS = [
+  "https://hk.myanmardev.com",
+  "http://localhost:5173",
+  // To test the form from the temporary GitHub Pages URL, add:
+  // "https://<github-username>.github.io",
+];
 
 const MAX_BODY_BYTES = 20_000;
 const LIMITS = { short: 200, email: 254, message: 2000 };

@@ -6,7 +6,7 @@ in Cloudflare secrets** — it is never shipped to the browser.
 
 What the Worker does:
 
-- Accepts `POST` JSON only, with **strict CORS**: `https://hacknklick.myanmardev.com` and `http://localhost:5173` (dev).
+- Accepts `POST` JSON only, with **strict CORS**: `https://hk.myanmardev.com` and `http://localhost:5173` (dev).
   Any other `Origin` gets `403`.
 - Rejects the request (`400`) if the hidden honeypot field `website_url` is non-empty.
 - Validates + length-limits every field, **HTML-escapes** all user input, and sends it with Telegram `parse_mode: HTML`.
@@ -73,7 +73,7 @@ npx wrangler secret put TELEGRAM_CHAT_ID     # paste the chat id, e.g. -10012345
 
 ```bash
 curl -i -X POST "https://hk-telegram-proxy.<your-subdomain>.workers.dev" \
-  -H "Origin: https://hacknklick.myanmardev.com" \
+  -H "Origin: https://hk.myanmardev.com" \
   -H "Content-Type: application/json" \
   -d '{
     "type": "service",
@@ -104,7 +104,7 @@ the Worker answers `403` — that's the CORS lock working.
 ## Changing allowed origins
 
 Edit `ALLOWED_ORIGINS` at the top of [`telegram-proxy.js`](./telegram-proxy.js) (e.g. add
-`https://hk.myanmardev.com` if you also serve the site there) and run `npx wrangler deploy` again.
+`https://<github-username>.github.io` if you want to test the form from the GitHub Pages URL) and run `npx wrangler deploy` again.
 
 ## Troubleshooting
 

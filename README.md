@@ -4,7 +4,7 @@ Static business website for **Hack N Klick Tech**, a Yangon-based group of techn
 Built with **Vite + React + TypeScript + Tailwind CSS** and `lucide-react` icons. Output is pure static
 files (`dist/`) deployed to **GitHub Pages**; form submissions go through a free **Cloudflare Worker** to Telegram.
 
-- Live site: <https://hacknklick.myanmardev.com>
+- Live site: <https://hk.myanmardev.com>
 - Features: services catalog with pill filters, engagement models, editable engineer profiles, dual-mode
   inquiry / demo-booking form, EN ⇄ MM language toggle, light/dark theme, mobile quick-action bar.
 
@@ -86,17 +86,20 @@ Full step-by-step guide: **[`worker/README.md`](worker/README.md)** — create t
 
 ## Deploying to GitHub Pages + custom domain
 
+> **Base path is automatic.** Until you set a custom domain in **Settings → Pages**, the workflow builds the site for
+> `https://<user>.github.io/<repo>/`. As soon as a custom domain is set there, the next deploy builds for `/` instead
+> (re-run the workflow after changing the domain). Locally, `VITE_BASE` can override it.
+
 1. Push to `main`. In the repo: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 2. The workflow [`deploy.yml`](.github/workflows/deploy.yml) runs `npm ci` → `npm run build` → uploads and deploys `dist/`.
 3. **DNS** — at the provider managing `myanmardev.com`, create a `CNAME` record:
 
    | Type | Name | Value |
    |---|---|---|
-   | `CNAME` | `hacknklick` | `<github-username-or-org>.github.io` |
+   | `CNAME` | `hk` | `<github-username-or-org>.github.io` |
 
-   (`public/CNAME` already contains `hacknklick.myanmardev.com`, so it ships inside every build.)
-4. Back in **Settings → Pages**, confirm the custom domain `hacknklick.myanmardev.com`, wait for the DNS check, then enable **Enforce HTTPS**.
-5. If you also want `hk.myanmardev.com`, point it at the same host or add a redirect — GitHub Pages serves a single custom domain per site.
+   (`public/CNAME` already contains `hk.myanmardev.com`, so it ships inside every build.)
+4. Back in **Settings → Pages**, confirm the custom domain `hk.myanmardev.com`, wait for the DNS check, then enable **Enforce HTTPS**.
 
 ## Business details
 

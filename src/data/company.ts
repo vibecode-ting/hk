@@ -2,10 +2,8 @@
 export const company = {
   name: "Hack N Klick Tech",
   badge: "HK Tech",
-  /** Brand domain listed in the business brief. */
-  brandDomain: "https://hk.myanmardev.com",
-  /** Host actually served by GitHub Pages (see public/CNAME). */
-  siteUrl: "https://hacknklick.myanmardev.com",
+  /** Public site URL (matches public/CNAME). */
+  siteUrl: "https://hk.myanmardev.com",
   addressLines: [
     "Building 20, Tharyaraye 3 Street",
     "Mayangone Township, Yangon, Myanmar",
