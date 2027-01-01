@@ -85,7 +85,6 @@ Notification includes: commit hash, author, message, changed files, diff stats
 ## Environment Variables
 
 - `VITE_TELEGRAM_WORKER_URL` — Cloudflare Worker endpoint (required for form submission)
-- `VITE_BASE` — Base path (auto-detected by deploy workflow based on custom domain)
 
 ## Dependencies
 
