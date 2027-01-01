@@ -3,20 +3,19 @@ import { useTranslation } from "../hooks/useTranslation";
 export function Logo({ className = "" }: { className?: string }) {
   const { t } = useTranslation();
   return (
-    <span className={`inline-flex items-center gap-2.5 ${className}`}>
+    <span className={`inline-flex items-center gap-3 ${className}`}>
       <span
         aria-hidden="true"
-        className="relative grid h-9 w-9 place-items-center rounded-lg bg-brand-600 font-mono text-[13px] font-bold tracking-tight text-white dark:bg-brand-500"
+        className="grid h-9 w-9 shrink-0 place-items-center rounded-[6px] border border-accent-deep bg-accent font-mono text-sm font-medium text-accent-ink"
       >
         HK
-        <span className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full bg-amber-400 ring-2 ring-white dark:ring-ink-950" />
       </span>
-      <span className="leading-tight">
-        <span className="block text-[15px] font-bold tracking-tight text-ink-900 dark:text-white">
+      <span className="min-w-0 leading-tight">
+        <span className="block font-display text-base font-semibold text-ink">
           {t("brand.name")}
         </span>
-        <span className="block font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-ink-500 dark:text-ink-400">
-          {t("brand.badge")}
+        <span className="block text-xs text-ink-muted">
+          {t("brand.tagline")}
         </span>
       </span>
     </span>

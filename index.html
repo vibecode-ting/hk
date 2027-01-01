@@ -1,38 +1,33 @@
 <!doctype html>
-<html lang="en">
+<html lang="my">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Hack N Klick Tech (HK Tech) — IT, Telecom &amp; Software Engineers in Yangon</title>
+    <title>Hack N Klick Tech (HK Tech) | ရန်ကုန် IT၊ ဆက်သွယ်ရေးနှင့် Software အင်ဂျင်နီယာအဖွဲ့</title>
     <meta
       name="description"
-      content="Hack N Klick Tech is a Yangon-based group of engineers delivering networking, fiber optic, PABX/IP telecom, CCTV, software, hardware support, IT tenders and training across Myanmar."
+      content="Hack N Klick Tech သည် ရန်ကုန်အခြေစိုက် အင်ဂျင်နီယာအဖွဲ့ဖြစ်ပြီး Networking၊ Fiber Optic၊ PABX/IP ဆက်သွယ်ရေး၊ CCTV၊ Software၊ Hardware နှင့် IT တင်ဒါများကို မြန်မာနိုင်ငံတစ်ဝန်း ဝန်ဆောင်မှုပေးပါသည်။"
     />
-    <meta name="theme-color" content="#1a5fe0" />
+    <meta name="theme-color" content="#285ee6" />
     <link rel="canonical" href="https://hk.myanmardev.com/" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Hack N Klick Tech (HK Tech)" />
     <meta
       property="og:description"
-      content="One engineering team for hardware, infrastructure, telecom and software — on-site and remote across Yangon & Myanmar."
+      content="Hardware၊ Infrastructure၊ ဆက်သွယ်ရေးနှင့် Software များကို ရန်ကုန်နှင့် မြန်မာနိုင်ငံတစ်ဝန်း တာဝန်ယူ ဝန်ဆောင်မှုပေးသည့် အင်ဂျင်နီယာအဖွဲ့။"
     />
     <meta property="og:url" content="https://hk.myanmardev.com/" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
-    <!-- Fonts: Inter (Latin) + Noto Sans Myanmar (Burmese), preloaded as stylesheet -->
+    <!-- Fonts: Familjen Grotesk + IBM Plex Sans + Noto Sans Myanmar + JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      rel="preload"
-      as="style"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Myanmar:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap"
-    />
-    <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Myanmar:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600&family=IBM+Plex+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap"
     />
 
-    <!-- Apply saved / system theme before first paint to avoid a flash -->
+    <!-- Apply saved/system theme and Burmese-first language before first paint -->
     <script>
       (function () {
         try {
@@ -42,7 +37,7 @@
             (stored !== "light" && window.matchMedia("(prefers-color-scheme: dark)").matches);
           document.documentElement.classList.toggle("dark", dark);
           var lang = localStorage.getItem("hk-lang");
-          if (lang === "mm") document.documentElement.lang = "my";
+          document.documentElement.lang = lang === "en" ? "en" : "my";
         } catch (e) {}
       })();
     </script>

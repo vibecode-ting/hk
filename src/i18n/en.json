@@ -1,13 +1,16 @@
 {
+  "meta": {
+    "title": "Hack N Klick Tech (HK Tech) | IT, Telecom & Software Engineers in Yangon"
+  },
   "brand": {
     "name": "Hack N Klick Tech",
     "badge": "HK Tech",
-    "tagline": "Engineering collective · Yangon"
+    "tagline": "Engineering collective, Yangon"
   },
   "nav": {
     "services": "Services",
-    "engagement": "Engagement Models",
-    "team": "Our Engineers",
+    "engagement": "Engagement",
+    "team": "Engineers",
     "bookDemo": "Book Demo",
     "contact": "Contact",
     "bookConsulting": "Book Consulting",
@@ -19,22 +22,22 @@
     "switchToDark": "Switch to dark mode",
     "language": "Language",
     "skipToContent": "Skip to content",
-    "home": "Hack N Klick Tech — home"
+    "home": "Hack N Klick Tech, home"
   },
   "hero": {
-    "eyebrow": "Engineering collective · Yangon, Myanmar",
-    "title": "One engineering team for every layer of your IT.",
-    "subtitle": "Hack N Klick Tech is a Yangon-based collective of engineers covering hardware, infrastructure, telecom and software — delivered on-site or remotely across Yangon and Myanmar.",
-    "ctaQuote": "Request a Service / Quote",
+    "eyebrow": "Engineering collective, Yangon, Myanmar",
+    "title": "One engineering team for every IT layer.",
+    "subtitle": "Hack N Klick Tech delivers hardware, fiber infrastructure, telecom and custom software on-site or remotely across Yangon and Myanmar.",
+    "ctaQuote": "Request Service / Quote",
     "ctaBook": "Book Demo & Consulting",
     "highlights": {
       "onsiteRemote": "On-Site & Remote",
       "doorToDoor": "Door-to-Door Dispatch",
       "b2b": "B2B Projects & Tenders",
-      "softwareTraining": "Custom Software & Training"
+      "softwareTraining": "Software & Training"
     },
-    "panelTitle": "Coverage map",
-    "panelStatus": "Taking new projects",
+    "panelTitle": "Live system specification",
+    "panelStatus": "Accepting new projects",
     "pillars": {
       "hardware": "Hardware",
       "infrastructure": "Infrastructure",
@@ -48,12 +51,37 @@
       "telecom": "PABX, VoIP, intercoms",
       "software": "Custom apps & automation",
       "field": "Dispatch & online support"
+    },
+    "console": {
+      "label": "HK Tech engineering console",
+      "pause": "Pause motion",
+      "play": "Play motion",
+      "paused": "Paused",
+      "live": "Live",
+      "tabs": {
+        "network": "network.yml",
+        "software": "deploy.ts",
+        "telecom": "sip-pbx.conf"
+      },
+      "hint": "Switch tabs to inspect real deployment topologies our engineers deliver across Yangon."
     }
   },
   "services": {
     "eyebrow": "What we do",
     "title": "Full-stack IT services, one accountable team",
-    "subtitle": "From a single office router to a multi-site tender — pick a service and tell us what you need. We reply with a clear plan and quote.",
+    "subtitle": "From a single office router to a multi-site tender, pick a service and tell us what you need. We reply with a clear plan and quote.",
+    "pipeline": {
+      "title": "From requirement spec to verified deployment",
+      "subtitle": "Inspect how our engineers translate site requirements into tested infrastructure and software.",
+      "modesLabel": "Select architecture view",
+      "inputLabel": "Requirement spec",
+      "outputLabel": "Verified build",
+      "modes": {
+        "network": "Network & Fiber",
+        "software": "Software & API",
+        "telecom": "PABX & CCTV"
+      }
+    },
     "filtersLabel": "Filter services by category",
     "filters": {
       "all": "All",
@@ -66,7 +94,7 @@
     "items": {
       "networking": {
         "title": "Networking Solutions",
-        "description": "LAN/WAN design, enterprise Wi-Fi, structured cabling and firewall configuration."
+        "description": "LAN/WAN design, office Wi-Fi, structured cabling and firewall configuration."
       },
       "fiber": {
         "title": "Fiber Optic Deployment",
@@ -98,7 +126,7 @@
       },
       "consulting": {
         "title": "Tech Consulting",
-        "description": "IT architecture planning, system audits and digital transformation roadmaps."
+        "description": "IT architecture planning, system audits and digital roadmaps."
       },
       "projects": {
         "title": "Project Delivery & IT Tenders",
@@ -129,7 +157,7 @@
       },
       "turnkey": {
         "title": "Turnkey Projects & Tenders",
-        "description": "We scope, quote, deliver and hand over — including BOQ and tender documents."
+        "description": "We scope, quote, deliver and hand over, including BOQ and tender documents."
       },
       "consult": {
         "title": "1-on-1 / Corporate Consulting",
@@ -140,7 +168,7 @@
   "team": {
     "eyebrow": "The engineers",
     "title": "Meet our tech engineers",
-    "subtitle": "Four core pillars, each with a named owner — so you always know who is accountable for your project.",
+    "subtitle": "Four core pillars, each with a named owner, so you always know who is accountable for your project.",
     "accountableFor": "Accountable for",
     "coreSkills": "Core tech & skills",
     "photoAlt": "Portrait of {name}"
@@ -148,7 +176,7 @@
   "form": {
     "eyebrow": "Get in touch",
     "title": "Request a service, quote or demo",
-    "subtitle": "Tell us what you need. An engineer will contact you — usually the same business day.",
+    "subtitle": "Tell us what you need. An engineer will contact you, usually the same business day.",
     "tabsLabel": "Form type",
     "tabs": {
       "service": "Service / Project / Tender Inquiry",
@@ -235,19 +263,19 @@
     "submitting": "Sending…",
     "privacy": "We only use your details to respond to this request.",
     "success": {
-      "title": "Request received — thank you!",
+      "title": "Request received. Thank you.",
       "description": "An HK Tech engineer will contact you on the number you provided. For anything urgent, call us directly.",
       "summary": "Your submission",
       "newRequest": "Send another request"
     },
     "fallback": {
-      "title": "Almost there — please contact us directly",
-      "description": "Online submission isn't available right now, so your request has not been sent yet. Reach us directly with the details below and we'll respond quickly.",
-      "errorDescription": "We couldn't send your request online just now. Nothing was lost — please contact us directly with the details below.",
+      "title": "Almost there, please contact us directly",
+      "description": "Online submission is unavailable right now, so your request has not been sent yet. Reach us directly with the details below and we will respond quickly.",
+      "errorDescription": "We could not send your request online just now. Nothing was lost, please contact us directly with the details below.",
       "callUs": "Call {phone}",
       "emailUs": "Email us this request",
       "copy": "Copy summary",
-      "copied": "Copied!",
+      "copied": "Copied",
       "back": "Edit request"
     },
     "summary": {
@@ -271,7 +299,7 @@
   "contact": {
     "eyebrow": "Contact",
     "title": "Visit or reach us directly",
-    "subtitle": "Based in Mayangone Township, Yangon — serving clients across Myanmar.",
+    "subtitle": "Based in Mayangone Township, Yangon, serving clients across Myanmar.",
     "addressLabel": "Address",
     "phoneLabel": "Phone",
     "emailLabel": "Email",
@@ -284,8 +312,8 @@
     "quickLinks": "Quick links",
     "contactTitle": "Contact",
     "about": "A Yangon-based group of technology engineers delivering IT infrastructure, telecom, software, field support, project tenders and training.",
-    "rights": "All rights reserved.",
-    "note": "Available in English and Burmese. Light and dark themes follow your device — switch anytime from the top bar.",
+    "rights": "Copyright Hack N Klick Tech.",
+    "note": "Burmese-first with English fallback. Light and dark modes switch anytime from the top bar.",
     "backToTop": "Back to top"
   },
   "mobileBar": {

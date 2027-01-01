@@ -1,134 +1,257 @@
-import {
-  ArrowRight,
-  CalendarCheck,
-  Cpu,
-  Headset,
-  Code2,
-  Network,
-  PhoneCall,
-  Truck,
-  Briefcase,
-  GraduationCap,
-  type LucideIcon,
-} from "lucide-react";
+import { useEffect, useState } from "react";
+import { ArrowRight, CalendarCheck, Pause, Play } from "lucide-react";
 import { useTranslation } from "../hooks/useTranslation";
 import { useInquiry, scrollToId } from "../context/InquiryContext";
 import type { TranslationKey } from "../i18n";
+import { AsciiSignalCanvas } from "./AsciiSignalCanvas";
 
-const highlights: { icon: LucideIcon; key: TranslationKey }[] = [
-  { icon: Headset, key: "hero.highlights.onsiteRemote" },
-  { icon: Truck, key: "hero.highlights.doorToDoor" },
-  { icon: Briefcase, key: "hero.highlights.b2b" },
-  { icon: GraduationCap, key: "hero.highlights.softwareTraining" },
-];
+type SpecId = "network" | "software" | "telecom";
 
-const pillars: { id: "hardware" | "infrastructure" | "telecom" | "software" | "field"; icon: LucideIcon }[] = [
-  { id: "hardware", icon: Cpu },
-  { id: "infrastructure", icon: Network },
-  { id: "telecom", icon: PhoneCall },
-  { id: "software", icon: Code2 },
-  { id: "field", icon: Headset },
+interface CodeLine {
+  text: string;
+  accent?: boolean;
+  muted?: boolean;
+}
+
+const SPECS: Record<SpecId, { label: string; lines: CodeLine[]; output: string }> = {
+  network: {
+    label: "network.yml",
+    lines: [
+      { text: "site: mayangone-hq.yangon", muted: true },
+      { text: "backbone: single-mode-fiber-10g", accent: true },
+      { text: "otdr_loss: 0.18 dB/km [verified]" },
+      { text: "vlan_10: office-lan (redundant)" },
+      { text: "vlan_20: enterprise-wifi-6" },
+      { text: "firewall: failover-active-standby", accent: true },
+    ],
+    output: "link-up 10Gbps, 0 packet drops",
+  },
+  software: {
+    label: "deploy.ts",
+    lines: [
+      { text: "import { buildSystem } from '@hk-tech/core'", muted: true },
+      { text: "const stack = buildSystem({", accent: true },
+      { text: "  api: 'REST + PostgreSQL'," },
+      { text: "  ui: 'Myanmar + English (Unicode)'," },
+      { text: "  monitoring: 'on-site + remote SLA'," },
+      { text: "})", accent: true },
+    ],
+    output: "build ok, API 200 OK, SLA active",
+  },
+  telecom: {
+    label: "sip-pbx.conf",
+    lines: [
+      { text: "[hk-office-pbx] ; Asterisk IP-PBX", muted: true },
+      { text: "codec: ulaw, alaw, opus", accent: true },
+      { text: "extensions: 101..164 (PoE desk)" },
+      { text: "cctv_nvr: 32ch-poe-raid1" },
+      { text: "remote_view: encrypted-tls", accent: true },
+      { text: "dispatch: yangon-door-to-door" },
+    ],
+    output: "sip-trunk registered, 32 cams online",
+  },
+};
+
+const SPEC_ORDER: SpecId[] = ["network", "software", "telecom"];
+
+const pillars: ("hardware" | "infrastructure" | "telecom" | "software" | "field")[] = [
+  "hardware",
+  "infrastructure",
+  "telecom",
+  "software",
+  "field",
 ];
 
 export function Hero() {
   const { t } = useTranslation();
   const { openForm } = useInquiry();
 
+  const [spec, setSpec] = useState<SpecId>("network");
+  const [activeLine, setActiveLine] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [hovered, setHovered] = useState(false);
+
+  useEffect(() => {
+    const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    if (paused || hovered || reduce) return;
+
+    const timer = window.setInterval(() => {
+      setActiveLine((prev) => {
+        const next = prev + 1;
+        if (next >= SPECS[spec].lines.length) {
+          setSpec((cur) => SPEC_ORDER[(SPEC_ORDER.indexOf(cur) + 1) % SPEC_ORDER.length]);
+          return 0;
+        }
+        return next;
+      });
+    }, 1150);
+
+    return () => window.clearInterval(timer);
+  }, [paused, hovered, spec]);
+
+  const currentSpec = SPECS[spec];
+
   return (
-    <section id="top" className="relative overflow-hidden">
-      {/* background accents */}
-      <div aria-hidden className="bg-grid pointer-events-none absolute inset-0" />
-      <svg
-        aria-hidden
-        className="pointer-events-none absolute -right-24 top-10 hidden h-[420px] w-[620px] text-brand-500/25 dark:text-brand-400/20 lg:block"
-        viewBox="0 0 620 420"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.5"
-      >
-        <path d="M0 60h180l40 40h160l40-40h200" />
-        <path d="M60 200h120l30 30h140l30-30h240" />
-        <path d="M0 330h250l40-40h140l40 40h150" />
-        <path d="M220 100v100M380 100v130M290 290v-60" />
-        {[[180, 60], [380, 100], [210, 230], [350, 230], [290, 290], [430, 290], [560, 60]].map(([x, y]) => (
-          <circle key={`${x}-${y}`} cx={x} cy={y} r="5" fill="currentColor" />
-        ))}
-      </svg>
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -top-40 left-1/2 h-80 w-[60rem] -translate-x-1/2 rounded-full bg-brand-500/10 blur-3xl dark:bg-brand-500/15"
-      />
+    <section
+      id="top"
+      className="relative flex min-h-[min(calc(100dvh-4rem),52rem)] items-center border-b border-rule bg-paper"
+    >
+      <AsciiSignalCanvas />
 
-      <div className="container-x relative grid items-center gap-12 pb-14 pt-14 sm:pb-20 sm:pt-20 lg:grid-cols-[1.25fr_1fr] lg:gap-10 lg:pt-24">
-        <div>
-          <p className="inline-flex items-center gap-2 rounded-full border border-ink-200 bg-white/80 px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-ink-600 dark:border-ink-700 dark:bg-ink-900/80 dark:text-ink-300">
-            <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden />
-            {t("hero.eyebrow")}
-          </p>
-          <h1 className="mt-5 text-4xl font-extrabold tracking-tight text-ink-900 dark:text-white sm:text-5xl lg:text-[3.4rem] lg:leading-[1.08]">
-            {t("hero.title")}
-          </h1>
-          <p className="mt-5 max-w-xl text-base text-ink-600 dark:text-ink-300 sm:text-lg">{t("hero.subtitle")}</p>
+      <div className="container relative z-10 py-10 lg:py-12">
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-8">
+          {/* Left 5 columns: Display head, single lead, actions, scope strip */}
+          <div className="min-w-0 lg:col-span-5">
+            <h1 className="text-ink">{t("hero.title")}</h1>
+            <p className="lead mt-5">{t("hero.subtitle")}</p>
 
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <button type="button" className="btn-primary" onClick={() => openForm("service")}>
-              {t("hero.ctaQuote")}
-              <ArrowRight className="h-4 w-4" aria-hidden />
-            </button>
-            <button type="button" className="btn-secondary" onClick={() => openForm("booking")}>
-              <CalendarCheck className="h-4 w-4" aria-hidden />
-              {t("hero.ctaBook")}
-            </button>
-          </div>
-
-          <ul className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4">
-            {highlights.map(({ icon: Icon, key }) => (
-              <li
-                key={key}
-                className="flex items-start gap-2.5 rounded-xl border border-ink-200 bg-white/80 p-3 text-sm font-medium text-ink-800 dark:border-ink-800 dark:bg-ink-900/70 dark:text-ink-100"
+            <div className="mt-7 flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                className="key key--primary"
+                onClick={() => openForm("service")}
               >
-                <Icon className="mt-0.5 h-4 w-4 shrink-0 text-brand-600 dark:text-brand-400" aria-hidden />
-                <span className="leading-snug">{t(key)}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
+                {t("hero.ctaQuote")}
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                className="key"
+                onClick={() => openForm("booking")}
+              >
+                <CalendarCheck className="h-4 w-4" aria-hidden="true" />
+                {t("hero.ctaBook")}
+              </button>
+            </div>
 
-        {/* Coverage panel */}
-        <div className="card relative overflow-hidden p-5 sm:p-6">
-          <div className="flex items-center justify-between">
-            <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-ink-500 dark:text-ink-400">
-              {t("hero.panelTitle")}
-            </h2>
-            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-600 dark:text-emerald-400">
-              <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden />
-              {t("hero.panelStatus")}
-            </span>
+            <ul className="mt-8 grid grid-cols-2 border-t border-rule pt-4 text-sm text-ink-2">
+              <li className="py-1.5 pr-3 font-medium">{t("hero.highlights.onsiteRemote")}</li>
+              <li className="py-1.5 pr-3 font-medium">{t("hero.highlights.doorToDoor")}</li>
+              <li className="py-1.5 pr-3 font-medium">{t("hero.highlights.b2b")}</li>
+              <li className="py-1.5 pr-3 font-medium">{t("hero.highlights.softwareTraining")}</li>
+            </ul>
           </div>
-          <ul className="mt-4 divide-y divide-ink-100 dark:divide-ink-800">
-            {pillars.map(({ id, icon: Icon }) => (
-              <li key={id} className="flex items-center gap-3 py-3">
-                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-300">
-                  <Icon className="h-5 w-5" aria-hidden />
-                </span>
-                <span className="min-w-0">
-                  <span className="block text-sm font-semibold text-ink-900 dark:text-white">
-                    {t(`hero.pillars.${id}`)}
+
+          {/* Right 7 columns: Cobalt graphite engineering console */}
+          <div className="min-w-0 lg:col-span-7">
+            <div
+              className="cut--graphite overflow-hidden"
+              onMouseEnter={() => setHovered(true)}
+              onMouseLeave={() => setHovered(false)}
+              onFocus={() => setHovered(true)}
+              onBlur={() => setHovered(false)}
+            >
+              {/* Console top bar: file tabs + pause control */}
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-graphite-rule px-4 py-3">
+                <div role="tablist" aria-label={t("hero.console.label")} className="flex flex-wrap items-center gap-1">
+                  {SPEC_ORDER.map((id) => {
+                    const selected = spec === id;
+                    return (
+                      <button
+                        key={id}
+                        type="button"
+                        role="tab"
+                        aria-selected={selected}
+                        onClick={() => {
+                          setSpec(id);
+                          setActiveLine(0);
+                        }}
+                        className={`min-h-[36px] rounded-[4px] border px-3 font-mono text-xs transition-colors ${
+                          selected
+                            ? "border-accent-2 bg-graphite-2 text-graphite-ink"
+                            : "border-transparent text-graphite-muted hover:text-graphite-ink"
+                        }`}
+                      >
+                        {t(`hero.console.tabs.${id}` as TranslationKey)}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <div className="flex items-center gap-3">
+                  <span className="font-mono text-xs text-accent-2">
+                    {paused ? t("hero.console.paused") : t("hero.console.live")}
                   </span>
-                  <span className="block truncate text-xs text-ink-500 dark:text-ink-400">
-                    {t(`hero.pillarsDesc.${id}`)}
-                  </span>
-                </span>
-              </li>
-            ))}
-          </ul>
-          <button
-            type="button"
-            onClick={() => scrollToId("services")}
-            className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-700 hover:underline dark:text-brand-300"
-          >
-            {t("nav.services")} <ArrowRight className="h-4 w-4" aria-hidden />
-          </button>
+                  <button
+                    type="button"
+                    onClick={() => setPaused((p) => !p)}
+                    aria-label={paused ? t("hero.console.play") : t("hero.console.pause")}
+                    aria-pressed={paused}
+                    className="inline-flex min-h-[36px] items-center gap-1.5 rounded-[4px] border border-graphite-rule px-2.5 text-xs text-graphite-ink transition-colors hover:border-accent-2"
+                  >
+                    {paused ? <Play className="h-3.5 w-3.5" aria-hidden="true" /> : <Pause className="h-3.5 w-3.5" aria-hidden="true" />}
+                    <span>{paused ? t("hero.console.play") : t("hero.console.pause")}</span>
+                  </button>
+                </div>
+              </div>
+
+              {/* Animated code lines */}
+              <div className="border-b border-graphite-rule py-3" aria-live="off">
+                {currentSpec.lines.map((line, i) => {
+                  const isActive = i === activeLine;
+                  return (
+                    <div
+                      key={`${spec}-${i}`}
+                      className={`code-line transition-colors ${isActive ? "code-line--active" : ""}`}
+                    >
+                      <span className="select-none text-right font-mono text-xs text-graphite-muted num">
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                      <code
+                        className={`min-w-0 break-words font-mono ${
+                          line.accent
+                            ? "code-token-accent"
+                            : line.muted
+                              ? "code-token-muted"
+                              : "text-graphite-ink"
+                        }`}
+                      >
+                        {line.text}
+                        {isActive && <span className="code-caret" aria-hidden="true" />}
+                      </code>
+                    </div>
+                  );
+                })}
+                <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-graphite-rule px-4 pt-2.5 text-xs text-graphite-muted">
+                  <span className="font-mono text-accent-2">{currentSpec.output}</span>
+                  <span className="font-sans">{t("hero.panelStatus")}</span>
+                </div>
+              </div>
+
+              {/* 5 core engineering layers */}
+              <div className="grid grid-cols-1 divide-y divide-graphite-rule sm:grid-cols-2 sm:divide-y-0">
+                {pillars.map((id, idx) => (
+                  <div
+                    key={id}
+                    className={`flex items-baseline justify-between gap-3 px-4 py-2.5 text-sm ${
+                      idx >= 2 ? "sm:border-t sm:border-graphite-rule" : ""
+                    } ${idx % 2 === 1 ? "sm:border-l sm:border-graphite-rule" : ""} ${
+                      idx === 4 ? "sm:col-span-2" : ""
+                    }`}
+                  >
+                    <span className="font-medium text-graphite-ink">
+                      {t(`hero.pillars.${id}` as TranslationKey)}
+                    </span>
+                    <span className="text-right text-xs text-graphite-muted">
+                      {t(`hero.pillarsDesc.${id}` as TranslationKey)}
+                    </span>
+                  </div>
+                ))}
+              </div>
+
+              <div className="flex items-center justify-between border-t border-graphite-rule bg-graphite-2 px-4 py-2.5">
+                <span className="text-xs text-graphite-muted">{t("hero.console.hint")}</span>
+                <button
+                  type="button"
+                  onClick={() => scrollToId("services")}
+                  className="inline-flex shrink-0 items-center gap-1 text-sm font-medium text-accent-2 hover:underline"
+                >
+                  <span>{t("nav.services")}</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </button>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>

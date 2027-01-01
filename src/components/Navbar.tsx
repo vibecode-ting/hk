@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { CalendarCheck, Menu, Moon, Sun, X } from "lucide-react";
+import { Menu, Moon, Sun, X } from "lucide-react";
 import { useTranslation } from "../hooks/useTranslation";
 import { useTheme } from "../context/ThemeContext";
 import { scrollToId, useInquiry } from "../context/InquiryContext";
@@ -11,18 +11,12 @@ export function Navbar() {
   const { theme, toggleTheme } = useTheme();
   const { openForm } = useInquiry();
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
@@ -31,7 +25,6 @@ export function Navbar() {
     { label: t("nav.services"), id: "services" },
     { label: t("nav.engagement"), id: "engagement" },
     { label: t("nav.team"), id: "team" },
-    { label: t("nav.bookDemo"), id: "inquiry", action: () => openForm("booking") },
     { label: t("nav.contact"), id: "contact" },
   ];
 
@@ -42,33 +35,25 @@ export function Navbar() {
     else scrollToId(l.id);
   };
 
-  const bookConsulting = () => {
-    setOpen(false);
-    openForm("booking");
-  };
-
   const dark = theme === "dark";
 
   return (
-    <header
-      className={`sticky top-0 z-50 border-b backdrop-blur-md transition-colors ${
-        scrolled || open
-          ? "border-ink-200 bg-white/90 dark:border-ink-800 dark:bg-ink-950/90"
-          : "border-transparent bg-white/70 dark:bg-ink-950/60"
-      }`}
-    >
+    <header className="site-header">
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:rounded-lg focus:bg-brand-600 focus:px-3 focus:py-2 focus:text-white"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:rounded-[6px] focus:bg-accent focus:px-3 focus:py-2 focus:text-accent-ink"
       >
         {t("nav.skipToContent")}
       </a>
-      <div className="container-x flex h-16 items-center justify-between gap-3">
+
+      <div className="container flex h-16 items-center justify-between gap-4">
         <a
           href="#top"
           aria-label={t("nav.home")}
+          className="no-underline"
           onClick={(e) => {
             e.preventDefault();
+            setOpen(false);
             window.scrollTo({ top: 0, behavior: "smooth" });
           }}
         >
@@ -77,37 +62,23 @@ export function Navbar() {
 
         <nav aria-label={t("nav.mainNav")} className="hidden items-center gap-1 lg:flex">
           {links.map((l) => (
-            <a
-              key={l.id + l.label}
-              href={`#${l.id}`}
-              onClick={(e) => go(e, l)}
-              className="rounded-lg px-3 py-2 text-sm font-medium text-ink-600 transition hover:bg-ink-100 hover:text-ink-900 dark:text-ink-300 dark:hover:bg-ink-800 dark:hover:text-white"
-            >
+            <a key={l.id} href={`#${l.id}`} onClick={(e) => go(e, l)} className="nav-link">
               {l.label}
             </a>
           ))}
         </nav>
 
         <div className="flex items-center gap-2">
-          {/* EN | MM toggle */}
-          <div
-            role="group"
-            aria-label={t("nav.language")}
-            className="flex items-center rounded-lg border border-ink-300 p-0.5 text-xs font-semibold dark:border-ink-700"
-          >
+          <div role="group" aria-label={t("nav.language")} className="tray">
             {LOCALES.map((l) => (
               <button
                 key={l}
                 type="button"
                 onClick={() => setLocale(l)}
                 aria-pressed={locale === l}
-                className={`rounded-md px-2.5 py-1.5 font-mono uppercase transition ${
-                  locale === l
-                    ? "bg-brand-600 text-white dark:bg-brand-500"
-                    : "text-ink-600 hover:text-ink-900 dark:text-ink-300 dark:hover:text-white"
-                }`}
+                className="tray-btn"
               >
-                {l}
+                {l === "mm" ? "မြန်မာ" : "EN"}
               </button>
             ))}
           </div>
@@ -117,44 +88,45 @@ export function Navbar() {
             onClick={toggleTheme}
             aria-label={dark ? t("nav.switchToLight") : t("nav.switchToDark")}
             title={t("nav.toggleTheme")}
-            className="grid h-9 w-9 place-items-center rounded-lg border border-ink-300 text-ink-700 transition hover:border-brand-500 hover:text-brand-600 dark:border-ink-700 dark:text-ink-200 dark:hover:text-brand-300"
+            className="key key--compact !px-0 w-11"
           >
-            {dark ? <Sun className="h-4 w-4" aria-hidden /> : <Moon className="h-4 w-4" aria-hidden />}
-          </button>
-
-          <button type="button" onClick={bookConsulting} className="btn-primary hidden !px-4 !py-2 sm:inline-flex">
-            <CalendarCheck className="h-4 w-4" aria-hidden />
-            {t("nav.bookConsulting")}
+            {dark ? <Sun className="h-4 w-4" aria-hidden="true" /> : <Moon className="h-4 w-4" aria-hidden="true" />}
           </button>
 
           <button
             type="button"
-            className="grid h-9 w-9 place-items-center rounded-lg border border-ink-300 text-ink-700 dark:border-ink-700 dark:text-ink-200 lg:hidden"
+            className="key key--compact !px-0 w-11 lg:hidden"
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? t("nav.closeMenu") : t("nav.openMenu")}
             onClick={() => setOpen((o) => !o)}
           >
-            {open ? <X className="h-5 w-5" aria-hidden /> : <Menu className="h-5 w-5" aria-hidden />}
+            {open ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
           </button>
         </div>
       </div>
 
       {open && (
-        <nav id="mobile-menu" aria-label={t("nav.mainNav")} className="border-t border-ink-200 dark:border-ink-800 lg:hidden">
-          <div className="container-x flex flex-col gap-1 py-3">
+        <nav id="mobile-menu" aria-label={t("nav.mainNav")} className="border-t border-rule bg-paper lg:hidden">
+          <div className="container flex flex-col gap-1 py-3">
             {links.map((l) => (
               <a
-                key={l.id + l.label}
+                key={l.id}
                 href={`#${l.id}`}
                 onClick={(e) => go(e, l)}
-                className="rounded-lg px-3 py-3 text-base font-medium text-ink-700 hover:bg-ink-100 dark:text-ink-200 dark:hover:bg-ink-800"
+                className="nav-link py-2 text-base"
               >
                 {l.label}
               </a>
             ))}
-            <button type="button" onClick={bookConsulting} className="btn-primary mt-2 sm:hidden">
-              <CalendarCheck className="h-4 w-4" aria-hidden />
+            <button
+              type="button"
+              onClick={() => {
+                setOpen(false);
+                openForm("booking");
+              }}
+              className="key key--primary mt-2 w-full"
+            >
               {t("nav.bookConsulting")}
             </button>
           </div>

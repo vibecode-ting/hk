@@ -23,9 +23,7 @@ export function PillGroup({ type, name, options, value, onChange }: Props) {
         return (
           <label
             key={o.value}
-            className={`pill has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-brand-500 ${
-              checked ? "pill-on" : "pill-off"
-            }`}
+            className={`choice-pill ${checked ? "choice-pill--on" : ""}`}
           >
             <input
               type={type}
@@ -38,7 +36,7 @@ export function PillGroup({ type, name, options, value, onChange }: Props) {
                 else onChange(checked ? selected.filter((v) => v !== o.value) : [...selected, o.value]);
               }}
             />
-            {o.label}
+            <span>{o.label}</span>
           </label>
         );
       })}

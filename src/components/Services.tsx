@@ -4,6 +4,7 @@ import { useTranslation } from "../hooks/useTranslation";
 import { useInquiry } from "../context/InquiryContext";
 import { SERVICE_FILTERS, services, type ServiceFilter } from "../data/services";
 import type { TranslationKey } from "../i18n";
+import { CodePipeline } from "./CodePipeline";
 
 export function Services() {
   const { t } = useTranslation();
@@ -13,52 +14,74 @@ export function Services() {
   const visible = services.filter((s) => filter === "all" || s.categories.includes(filter));
 
   return (
-    <section id="services" className="section-y">
-      <div className="container-x">
-        <p className="eyebrow">{t("services.eyebrow")}</p>
-        <h2 className="h2">{t("services.title")}</h2>
-        <p className="lead">{t("services.subtitle")}</p>
-
-        <div role="group" aria-label={t("services.filtersLabel")} className="mt-8 flex flex-wrap gap-2">
-          {SERVICE_FILTERS.map((f) => (
-            <button
-              key={f}
-              type="button"
-              aria-pressed={filter === f}
-              onClick={() => setFilter(f)}
-              className={`pill ${filter === f ? "pill-on" : "pill-off"}`}
-            >
-              {t(`services.filters.${f}`)}
-            </button>
-          ))}
+    <section id="services" className="section-band">
+      <div className="container">
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div className="min-w-0">
+            <h2>{t("services.title")}</h2>
+            <p className="lead mt-4">{t("services.subtitle")}</p>
+          </div>
         </div>
 
-        <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" aria-live="polite">
+        <div
+          role="group"
+          aria-label={t("services.filtersLabel")}
+          className="mt-8 flex flex-wrap gap-2"
+        >
+          {SERVICE_FILTERS.map((f) => {
+            const active = filter === f;
+            return (
+              <button
+                key={f}
+                type="button"
+                aria-pressed={active}
+                onClick={() => setFilter(f)}
+                className={`choice-pill ${active ? "choice-pill--on" : ""}`}
+              >
+                {t(`services.filters.${f}` as TranslationKey)}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Hairline-ruled index grid: inline icon beside title, no icon-coin tiles */}
+        <ul
+          className="mt-8 grid border-l border-t border-rule sm:grid-cols-2 lg:grid-cols-3"
+          aria-live="polite"
+        >
           {visible.map((s) => {
             const Icon = s.icon;
             return (
-              <li key={s.id} className="card group flex flex-col p-5 transition hover:-translate-y-0.5 hover:border-brand-400 dark:hover:border-brand-500">
-                <span className="grid h-11 w-11 place-items-center rounded-xl bg-brand-50 text-brand-700 transition group-hover:bg-brand-600 group-hover:text-white dark:bg-brand-950 dark:text-brand-300 dark:group-hover:bg-brand-500 dark:group-hover:text-white">
-                  <Icon className="h-5 w-5" aria-hidden />
-                </span>
-                <h3 className="mt-4 text-lg font-semibold text-ink-900 dark:text-white">
-                  {t(`services.items.${s.id}.title` as TranslationKey)}
-                </h3>
-                <p className="mt-1.5 flex-1 text-sm leading-relaxed text-ink-600 dark:text-ink-300">
-                  {t(`services.items.${s.id}.description` as TranslationKey)}
-                </p>
+              <li
+                key={s.id}
+                className="flex min-w-0 flex-col justify-between border-b border-r border-rule bg-paper p-6 transition-colors hover:bg-paper-2"
+              >
+                <div>
+                  <div className="flex items-start gap-3">
+                    <Icon className="mt-1 h-5 w-5 shrink-0 text-accent" aria-hidden="true" />
+                    <h3 className="text-lg font-medium text-ink">
+                      {t(`services.items.${s.id}.title` as TranslationKey)}
+                    </h3>
+                  </div>
+                  <p className="mt-3 text-sm text-ink-2">
+                    {t(`services.items.${s.id}.description` as TranslationKey)}
+                  </p>
+                </div>
+
                 <button
                   type="button"
                   onClick={() => requestService(s)}
-                  className="mt-4 inline-flex items-center gap-1.5 self-start text-sm font-semibold text-brand-700 hover:underline dark:text-brand-300"
+                  className="mt-5 inline-flex min-h-[44px] items-center gap-1.5 self-start text-sm font-medium text-accent hover:underline"
                 >
-                  {t("services.requestCta")}
-                  <ArrowUpRight className="h-4 w-4" aria-hidden />
+                  <span>{t("services.requestCta")}</span>
+                  <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
                 </button>
               </li>
             );
           })}
         </ul>
+
+        <CodePipeline />
       </div>
     </section>
   );

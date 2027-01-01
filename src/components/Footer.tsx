@@ -17,26 +17,24 @@ export function Footer() {
   ];
 
   return (
-    <footer className="border-t border-ink-200 bg-ink-50 pb-24 dark:border-ink-800 dark:bg-ink-900/40 lg:pb-0">
-      <div className="container-x grid gap-10 py-12 md:grid-cols-[1.4fr_1fr_1fr]">
-        <div>
-          <Logo />
-          <p className="mt-4 max-w-sm text-sm leading-relaxed text-ink-600 dark:text-ink-300">{t("footer.about")}</p>
-        </div>
-        <div>
-          <h2 className="text-xs font-semibold uppercase tracking-wider text-ink-500 dark:text-ink-400">
-            {t("footer.quickLinks")}
-          </h2>
-          <ul className="mt-3 space-y-2 text-sm">
+    <footer className="border-t border-rule bg-paper-2 pb-20 lg:pb-0">
+      <div className="container py-12">
+        <div className="flex flex-col gap-6 border-b border-rule pb-8 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <Logo />
+            <p className="mt-4 max-w-md text-sm text-ink-2">{t("footer.about")}</p>
+          </div>
+
+          <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium text-ink">
             {links.map((l) => (
-              <li key={l.href + l.label}>
+              <li key={l.href}>
                 <a
                   href={l.href}
                   onClick={(e) => {
                     e.preventDefault();
                     l.onClick();
                   }}
-                  className="text-ink-700 hover:text-brand-700 dark:text-ink-200 dark:hover:text-brand-300"
+                  className="inline-flex min-h-[44px] items-center hover:text-accent"
                 >
                   {l.label}
                 </a>
@@ -44,42 +42,26 @@ export function Footer() {
             ))}
           </ul>
         </div>
-        <div>
-          <h2 className="text-xs font-semibold uppercase tracking-wider text-ink-500 dark:text-ink-400">
-            {t("footer.contactTitle")}
-          </h2>
-          <ul className="mt-3 space-y-2 text-sm text-ink-700 dark:text-ink-200">
-            <li>{company.addressOneLine}</li>
-            <li>
-              <a href={company.phoneHref} className="hover:text-brand-700 dark:hover:text-brand-300">
-                {company.phone}
-              </a>
-            </li>
-            <li>
-              <a href={company.emailHref} className="break-all hover:text-brand-700 dark:hover:text-brand-300">
-                {company.email}
-              </a>
-            </li>
-          </ul>
-        </div>
-      </div>
-      <div className="border-t border-ink-200 dark:border-ink-800">
-        <div className="container-x flex flex-col gap-3 py-5 text-xs text-ink-500 dark:text-ink-400 sm:flex-row sm:items-center sm:justify-between">
-          <div>
+
+        <div className="flex flex-col gap-4 pt-6 text-xs text-ink-muted sm:flex-row sm:items-center sm:justify-between">
+          <div className="space-y-1">
             <p>
               © {new Date().getFullYear()} {company.name} ({company.badge}). {t("footer.rights")}
             </p>
-            <p className="mt-1 max-w-xl">{t("footer.note")}</p>
+            <p>{company.addressOneLine}</p>
+            <p>{t("footer.note")}</p>
           </div>
+
           <a
             href="#top"
             onClick={(e) => {
               e.preventDefault();
               window.scrollTo({ top: 0, behavior: "smooth" });
             }}
-            className="inline-flex items-center gap-1.5 font-semibold text-ink-700 hover:text-brand-700 dark:text-ink-200 dark:hover:text-brand-300"
+            className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 self-start text-sm font-medium text-ink hover:text-accent sm:self-center"
           >
-            <ArrowUp className="h-4 w-4" aria-hidden /> {t("footer.backToTop")}
+            <ArrowUp className="h-4 w-4" aria-hidden="true" />
+            <span>{t("footer.backToTop")}</span>
           </a>
         </div>
       </div>

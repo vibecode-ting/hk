@@ -142,7 +142,6 @@ export function ContactForm() {
   const set = <K extends keyof Values>(k: K, v: Values[K]) => setValues((s) => ({ ...s, [k]: v }));
   const touch = (k: ErrorKey) => () => setTouched((s) => ({ ...s, [k]: true }));
 
-  // After a failed submit attempt, focus the first invalid control.
   useEffect(() => {
     if (attempts === 0) return;
     const el = formRef.current?.querySelector<HTMLElement>('[data-invalid="true"]');
@@ -150,7 +149,6 @@ export function ContactForm() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [attempts]);
 
-  // Move focus to the result card when it appears (screen readers + keyboard users).
   useEffect(() => {
     if (phase.kind !== "editing") resultRef.current?.focus();
   }, [phase.kind]);
@@ -167,7 +165,6 @@ export function ContactForm() {
     }
     const snap: Snapshot = { values, tab, topics, mode: mode as ModeId, serviceId };
 
-    // Honeypot: bots fill hidden fields. Pretend success, send nothing.
     if (values.website_url.trim() !== "") {
       setPhase({ kind: "sent", snap });
       return;
@@ -192,16 +189,16 @@ export function ContactForm() {
     setPhase({ kind: "editing" });
   }
 
-  const inputCls = (k: ErrorKey) => `input ${show(k) ? "input-error" : ""}`;
+  const inputCls = (k: ErrorKey) => `field-input ${show(k) ? "field-input--error" : ""}`;
   const errorProps = (k: ErrorKey) =>
     show(k) ? { "aria-invalid": true as const, "data-invalid": "true", "aria-describedby": `err-${k}` } : {};
   const ErrorMsg = ({ k }: { k: ErrorKey }) => {
     const msg = show(k);
-    return msg ? (
-      <p id={`err-${k}`} role="alert" className="mt-1.5 text-sm font-medium text-red-600 dark:text-red-400">
-        {t(msg)}
+    return (
+      <p id={`err-${k}`} role={msg ? "alert" : undefined} className="field-helper">
+        {msg ? t(msg) : ""}
       </p>
-    ) : null;
+    );
   };
 
   const tabs: { id: FormTab; label: string; icon: typeof Send }[] = [
@@ -235,19 +232,19 @@ export function ContactForm() {
         ref={resultRef}
         tabIndex={-1}
         role={fallback ? "alert" : "status"}
-        className="card p-5 outline-none sm:p-8"
+        className="cut p-6 outline-none sm:p-8"
       >
         <div className="flex items-start gap-3">
           {fallback ? (
-            <AlertTriangle className="mt-0.5 h-7 w-7 shrink-0 text-amber-500" aria-hidden />
+            <AlertTriangle className="mt-1 h-6 w-6 shrink-0 text-accent" aria-hidden="true" />
           ) : (
-            <CheckCircle2 className="mt-0.5 h-7 w-7 shrink-0 text-emerald-500" aria-hidden />
+            <CheckCircle2 className="mt-1 h-6 w-6 shrink-0 text-accent" aria-hidden="true" />
           )}
           <div>
-            <h3 className="text-xl font-bold text-ink-900 dark:text-white">
+            <h3 className="text-xl font-semibold text-ink">
               {fallback ? t("form.fallback.title") : t("form.success.title")}
             </h3>
-            <p className="mt-1.5 text-sm text-ink-600 dark:text-ink-300">
+            <p className="mt-1.5 text-sm text-ink-2">
               {fallback
                 ? phase.failed
                   ? t("form.fallback.errorDescription")
@@ -257,44 +254,42 @@ export function ContactForm() {
           </div>
         </div>
 
-        <h4 className="mt-6 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-500 dark:text-ink-400">
-          {t("form.success.summary")}
-        </h4>
-        <dl className="mt-2 divide-y divide-ink-100 rounded-xl border border-ink-200 text-sm dark:divide-ink-800 dark:border-ink-800">
+        <h4 className="mt-6 text-sm font-medium text-ink-muted">{t("form.success.summary")}</h4>
+        <dl className="mt-2 divide-y divide-rule rounded-[6px] border border-rule text-sm">
           {rows.map(([label, value]) => (
-            <div key={label} className="grid gap-1 px-4 py-2.5 sm:grid-cols-[9rem_1fr] sm:gap-4">
-              <dt className="font-medium text-ink-500 dark:text-ink-400">{label}</dt>
-              <dd className="whitespace-pre-wrap break-words text-ink-900 dark:text-ink-100">{value}</dd>
+            <div key={label} className="grid gap-1 px-4 py-2.5 sm:grid-cols-[9.5rem_minmax(0,1fr)] sm:gap-4">
+              <dt className="font-medium text-ink-muted">{label}</dt>
+              <dd className="whitespace-pre-wrap break-words text-ink">{value}</dd>
             </div>
           ))}
         </dl>
 
-        <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+        <div className="mt-6 flex flex-wrap gap-3">
           {fallback ? (
             <>
-              <a href={company.phoneHref} className="btn-primary">
-                <Phone className="h-4 w-4" aria-hidden />
-                {t("form.fallback.callUs", { phone: company.phone })}
+              <a href={company.phoneHref} className="key key--primary">
+                <Phone className="h-4 w-4" aria-hidden="true" />
+                <span>{t("form.fallback.callUs", { phone: company.phone })}</span>
               </a>
-              <a href={mailto} className="btn-secondary">
-                <Mail className="h-4 w-4" aria-hidden />
-                {t("form.fallback.emailUs")}
+              <a href={mailto} className="key">
+                <Mail className="h-4 w-4" aria-hidden="true" />
+                <span>{t("form.fallback.emailUs")}</span>
               </a>
-              <button type="button" onClick={copy} className="btn-secondary">
-                <ClipboardCopy className="h-4 w-4" aria-hidden />
-                {copied ? t("form.fallback.copied") : t("form.fallback.copy")}
+              <button type="button" onClick={copy} className="key">
+                <ClipboardCopy className="h-4 w-4" aria-hidden="true" />
+                <span>{copied ? t("form.fallback.copied") : t("form.fallback.copy")}</span>
               </button>
-              <button type="button" onClick={() => setPhase({ kind: "editing" })} className="btn text-ink-600 hover:underline dark:text-ink-300">
+              <button type="button" onClick={() => setPhase({ kind: "editing" })} className="key">
                 {t("form.fallback.back")}
               </button>
             </>
           ) : (
             <>
-              <a href={company.phoneHref} className="btn-secondary">
-                <Phone className="h-4 w-4" aria-hidden />
-                {company.phone}
+              <a href={company.phoneHref} className="key">
+                <Phone className="h-4 w-4" aria-hidden="true" />
+                <span>{company.phone}</span>
               </a>
-              <button type="button" onClick={reset} className="btn-primary">
+              <button type="button" onClick={reset} className="key key--primary">
                 {t("form.success.newRequest")}
               </button>
             </>
@@ -308,8 +303,12 @@ export function ContactForm() {
   const isBooking = tab === "booking";
 
   return (
-    <div className="card overflow-hidden">
-      <div role="tablist" aria-label={t("form.tabsLabel")} className="grid grid-cols-1 border-b border-ink-200 bg-ink-50 dark:border-ink-800 dark:bg-ink-950/50 sm:grid-cols-2">
+    <div className="cut overflow-hidden">
+      <div
+        role="tablist"
+        aria-label={t("form.tabsLabel")}
+        className="grid grid-cols-1 border-b border-rule bg-paper-2 sm:grid-cols-2"
+      >
         {tabs.map(({ id, label, icon: Icon }) => {
           const active = tab === id;
           return (
@@ -321,13 +320,13 @@ export function ContactForm() {
               aria-selected={active}
               aria-controls="inquiry-panel"
               onClick={() => setTab(id)}
-              className={`flex items-center justify-center gap-2 border-b-2 px-4 py-3.5 text-sm font-semibold transition sm:border-b-2 ${
+              className={`flex min-h-[52px] items-center justify-center gap-2 border-b-2 px-4 py-3 text-sm font-medium transition-colors ${
                 active
-                  ? "border-brand-600 bg-white text-brand-700 dark:border-brand-400 dark:bg-ink-900 dark:text-brand-300"
-                  : "border-transparent text-ink-500 hover:text-ink-800 dark:text-ink-400 dark:hover:text-ink-100"
+                  ? "border-accent bg-paper text-ink"
+                  : "border-transparent text-ink-2 hover:text-ink"
               }`}
             >
-              <Icon className="h-4 w-4 shrink-0" aria-hidden />
+              <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span className="text-left">{label}</span>
             </button>
           );
@@ -341,36 +340,37 @@ export function ContactForm() {
         aria-labelledby={`tab-${tab}`}
         noValidate
         onSubmit={onSubmit}
-        className="space-y-6 p-5 sm:p-8"
+        className="space-y-5 p-5 sm:p-8"
       >
         {service && (
-          <div className="flex items-center justify-between gap-3 rounded-xl border border-brand-200 bg-brand-50 px-4 py-2.5 text-sm dark:border-brand-900 dark:bg-brand-950/60">
-            <p className="text-brand-900 dark:text-brand-100">
+          <div className="flex items-center justify-between gap-3 rounded-[6px] border border-rule-2 bg-accent-wash px-4 py-2.5 text-sm">
+            <p className="text-ink">
               <span className="font-medium">{t("form.requestedService")}: </span>
               <strong>{t(`services.items.${service.id}.title` as TranslationKey)}</strong>
             </p>
             <button
               type="button"
               onClick={clearService}
-              className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-semibold text-brand-800 hover:bg-brand-100 dark:text-brand-200 dark:hover:bg-brand-900"
+              className="inline-flex min-h-[36px] items-center gap-1 rounded-[4px] px-2.5 text-xs font-medium text-ink hover:bg-paper"
               aria-label={t("form.clearService")}
             >
-              <X className="h-3.5 w-3.5" aria-hidden />
-              {t("form.clearService")}
+              <X className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>{t("form.clearService")}</span>
             </button>
           </div>
         )}
 
-        <div className="grid gap-5 sm:grid-cols-2">
+        <div className="grid gap-4 sm:grid-cols-2">
           <div>
-            <label htmlFor="f-name" className="label">
-              {t("form.fields.name")} <span className="text-red-500" aria-hidden>*</span>
+            <label htmlFor="f-name" className="field-label">
+              {t("form.fields.name")} <span className="text-accent" aria-hidden="true">*</span>
             </label>
             <input
               id="f-name"
               type="text"
               autoComplete="name"
               required
+              aria-required="true"
               value={values.name}
               onChange={(e) => set("name", e.target.value)}
               onBlur={touch("name")}
@@ -380,9 +380,10 @@ export function ContactForm() {
             />
             <ErrorMsg k="name" />
           </div>
+
           <div>
-            <label htmlFor="f-phone" className="label">
-              {t("form.fields.phone")} <span className="text-red-500" aria-hidden>*</span>
+            <label htmlFor="f-phone" className="field-label">
+              {t("form.fields.phone")} <span className="text-accent" aria-hidden="true">*</span>
             </label>
             <input
               id="f-phone"
@@ -390,6 +391,7 @@ export function ContactForm() {
               inputMode="tel"
               autoComplete="tel"
               required
+              aria-required="true"
               value={values.phone}
               onChange={(e) => set("phone", e.target.value)}
               onBlur={touch("phone")}
@@ -399,9 +401,10 @@ export function ContactForm() {
             />
             <ErrorMsg k="phone" />
           </div>
+
           <div>
-            <label htmlFor="f-email" className="label">
-              {t("form.fields.email")} <span className="font-normal text-ink-400">({t("form.optional")})</span>
+            <label htmlFor="f-email" className="field-label">
+              {t("form.fields.email")} <span className="font-normal text-ink-muted">({t("form.optional")})</span>
             </label>
             <input
               id="f-email"
@@ -416,9 +419,10 @@ export function ContactForm() {
             />
             <ErrorMsg k="email" />
           </div>
+
           <div>
-            <label htmlFor="f-company" className="label">
-              {t("form.fields.company")} <span className="font-normal text-ink-400">({t("form.optional")})</span>
+            <label htmlFor="f-company" className="field-label">
+              {t("form.fields.company")} <span className="font-normal text-ink-muted">({t("form.optional")})</span>
             </label>
             <input
               id="f-company"
@@ -427,12 +431,14 @@ export function ContactForm() {
               value={values.company}
               onChange={(e) => set("company", e.target.value)}
               placeholder={t("form.placeholders.company")}
-              className="input"
+              className="field-input"
             />
+            <p className="field-helper" aria-hidden="true" />
           </div>
+
           <div className="sm:col-span-2">
-            <label htmlFor="f-location" className="label">
-              {t("form.fields.location")} <span className="font-normal text-ink-400">({t("form.optional")})</span>
+            <label htmlFor="f-location" className="field-label">
+              {t("form.fields.location")} <span className="font-normal text-ink-muted">({t("form.optional")})</span>
             </label>
             <input
               id="f-location"
@@ -441,15 +447,15 @@ export function ContactForm() {
               value={values.location}
               onChange={(e) => set("location", e.target.value)}
               placeholder={t("form.placeholders.location")}
-              className="input"
+              className="field-input"
             />
           </div>
         </div>
 
         <fieldset data-invalid={show("topics") ? "true" : undefined} tabIndex={-1} className="outline-none">
-          <legend className="label">
-            {t("form.fields.topics")} <span className="text-red-500" aria-hidden>*</span>{" "}
-            <span className="font-normal text-ink-400">— {t("form.fields.topicsHint")}</span>
+          <legend className="field-label">
+            {t("form.fields.topics")} <span className="text-accent" aria-hidden="true">*</span>{" "}
+            <span className="font-normal text-ink-muted">({t("form.fields.topicsHint")})</span>
           </legend>
           <PillGroup
             type="checkbox"
@@ -462,8 +468,8 @@ export function ContactForm() {
         </fieldset>
 
         <fieldset data-invalid={show("mode") ? "true" : undefined} tabIndex={-1} className="outline-none">
-          <legend className="label">
-            {t("form.fields.mode")} <span className="text-red-500" aria-hidden>*</span>
+          <legend className="field-label">
+            {t("form.fields.mode")} <span className="text-accent" aria-hidden="true">*</span>
           </legend>
           <PillGroup
             type="radio"
@@ -476,10 +482,10 @@ export function ContactForm() {
         </fieldset>
 
         {isBooking && (
-          <div className="space-y-6 rounded-2xl border border-dashed border-brand-300 bg-brand-50/50 p-4 dark:border-brand-800 dark:bg-brand-950/30 sm:p-5">
+          <div className="space-y-5 rounded-[6px] border border-rule-2 bg-paper-2 p-4 sm:p-5">
             <fieldset data-invalid={show("consultType") ? "true" : undefined} tabIndex={-1} className="outline-none">
-              <legend className="label">
-                {t("form.fields.consultType")} <span className="text-red-500" aria-hidden>*</span>
+              <legend className="field-label">
+                {t("form.fields.consultType")} <span className="text-accent" aria-hidden="true">*</span>
               </legend>
               <PillGroup
                 type="radio"
@@ -492,8 +498,8 @@ export function ContactForm() {
             </fieldset>
 
             <div>
-              <label htmlFor="f-date" className="label">
-                {t("form.fields.date")} <span className="text-red-500" aria-hidden>*</span>
+              <label htmlFor="f-date" className="field-label">
+                {t("form.fields.date")} <span className="text-accent" aria-hidden="true">*</span>
               </label>
               <input
                 id="f-date"
@@ -509,8 +515,8 @@ export function ContactForm() {
             </div>
 
             <fieldset data-invalid={show("slot") ? "true" : undefined} tabIndex={-1} className="outline-none">
-              <legend className="label">
-                {t("form.fields.slot")} <span className="text-red-500" aria-hidden>*</span>
+              <legend className="field-label">
+                {t("form.fields.slot")} <span className="text-accent" aria-hidden="true">*</span>
               </legend>
               <PillGroup
                 type="radio"
@@ -523,8 +529,8 @@ export function ContactForm() {
             </fieldset>
 
             <fieldset data-invalid={show("format") ? "true" : undefined} tabIndex={-1} className="outline-none">
-              <legend className="label">
-                {t("form.fields.format")} <span className="text-red-500" aria-hidden>*</span>
+              <legend className="field-label">
+                {t("form.fields.format")} <span className="text-accent" aria-hidden="true">*</span>
               </legend>
               <PillGroup
                 type="radio"
@@ -539,24 +545,25 @@ export function ContactForm() {
         )}
 
         <div>
-          <label htmlFor="f-message" className="label">
-            {t("form.fields.message")} <span className="text-red-500" aria-hidden>*</span>
+          <label htmlFor="f-message" className="field-label">
+            {t("form.fields.message")} <span className="text-accent" aria-hidden="true">*</span>
           </label>
           <textarea
             id="f-message"
-            rows={5}
+            rows={4}
             required
+            aria-required="true"
             value={values.message}
             onChange={(e) => set("message", e.target.value)}
             onBlur={touch("message")}
             placeholder={t("form.placeholders.message")}
-            className={inputCls("message")}
+            className={`${inputCls("message")} min-h-[7rem] resize-y`}
             {...errorProps("message")}
           />
           <ErrorMsg k="message" />
         </div>
 
-        {/* Honeypot — hidden from people and assistive tech; bots tend to fill it. */}
+        {/* Honeypot */}
         <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
           <label htmlFor="f-website">Website</label>
           <input
@@ -571,23 +578,32 @@ export function ContactForm() {
         </div>
 
         {attempts > 0 && Object.keys(errors).length > 0 && (
-          <p role="alert" className="rounded-xl border border-red-200 bg-red-50 px-4 py-2.5 text-sm font-medium text-red-700 dark:border-red-900 dark:bg-red-950/50 dark:text-red-300">
+          <p role="alert" className="rounded-[6px] border border-rule bg-paper-2 px-4 py-3 text-sm font-medium text-ink">
             {t("form.errors.fixErrors")}
           </p>
         )}
 
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-xs text-ink-500 dark:text-ink-400">{t("form.privacy")}</p>
-          <button type="submit" disabled={submitting} className="btn-primary sm:min-w-[11rem]">
+        <div className="flex flex-col gap-3 border-t border-rule pt-4 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-xs text-ink-muted">{t("form.privacy")}</p>
+          <button
+            type="submit"
+            disabled={submitting}
+            aria-busy={submitting}
+            className="key key--primary sm:min-w-[12rem]"
+          >
             {submitting ? (
               <>
-                <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
-                {t("form.submitting")}
+                <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                <span>{t("form.submitting")}</span>
               </>
             ) : (
               <>
-                {isBooking ? <CalendarCheck className="h-4 w-4" aria-hidden /> : <Send className="h-4 w-4" aria-hidden />}
-                {isBooking ? t("form.submitBooking") : t("form.submitService")}
+                {isBooking ? (
+                  <CalendarCheck className="h-4 w-4" aria-hidden="true" />
+                ) : (
+                  <Send className="h-4 w-4" aria-hidden="true" />
+                )}
+                <span>{isBooking ? t("form.submitBooking") : t("form.submitService")}</span>
               </>
             )}
           </button>
@@ -597,7 +613,6 @@ export function ContactForm() {
   );
 }
 
-/** Rows for the confirmation card, labelled in the visitor's current language. */
 function summaryRows(s: Snapshot, t: (k: TranslationKey) => string): [string, string][] {
   const v = s.values;
   const svc = services.find((x) => x.id === s.serviceId);
@@ -615,7 +630,7 @@ function summaryRows(s: Snapshot, t: (k: TranslationKey) => string): [string, st
   if (s.tab === "booking" && v.consultType && v.slot && v.format) {
     rows.push(
       [t("form.summary.consultType"), t(consultTypeKey(v.consultType))],
-      [t("form.summary.schedule"), `${v.date} · ${t(slotKey(v.slot))}`],
+      [t("form.summary.schedule"), `${v.date} (${t(slotKey(v.slot))})`],
       [t("form.summary.format"), t(formatKey(v.format))],
     );
   }

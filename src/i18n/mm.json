@@ -1,40 +1,43 @@
 {
+  "meta": {
+    "title": "Hack N Klick Tech (HK Tech) | ရန်ကုန် IT၊ ဆက်သွယ်ရေးနှင့် Software အင်ဂျင်နီယာအဖွဲ့"
+  },
   "brand": {
     "name": "Hack N Klick Tech",
     "badge": "HK Tech",
-    "tagline": "Engineering collective · Yangon"
+    "tagline": "ရန်ကုန် နည်းပညာ အင်ဂျင်နီယာအဖွဲ့"
   },
   "nav": {
     "services": "ဝန်ဆောင်မှုများ",
-    "engagement": "ဝန်ဆောင်မှုပုံစံများ",
-    "team": "ကျွန်ုပ်တို့၏ အင်ဂျင်နီယာများ",
-    "bookDemo": "Demo ကြိုတင်မှာရန်",
+    "engagement": "လုပ်ငန်းပုံစံ",
+    "team": "အင်ဂျင်နီယာများ",
+    "bookDemo": "Demo မှာရန်",
     "contact": "ဆက်သွယ်ရန်",
     "bookConsulting": "အကြံပေးဆွေးနွေးရန်",
-    "openMenu": "Open menu",
-    "closeMenu": "Close menu",
-    "mainNav": "Main navigation",
-    "toggleTheme": "Toggle light / dark theme",
-    "switchToLight": "Switch to light mode",
-    "switchToDark": "Switch to dark mode",
-    "language": "Language",
-    "skipToContent": "Skip to content",
-    "home": "Hack N Klick Tech — home"
+    "openMenu": "မီနူး ဖွင့်ရန်",
+    "closeMenu": "မီနူး ပိတ်ရန်",
+    "mainNav": "အဓိက လမ်းညွှန်",
+    "toggleTheme": "အလင်း / အမှောင် ပြောင်းရန်",
+    "switchToLight": "အလင်းပုံစံသို့ ပြောင်းရန်",
+    "switchToDark": "အမှောင်ပုံစံသို့ ပြောင်းရန်",
+    "language": "ဘာသာစကား",
+    "skipToContent": "အကြောင်းအရာသို့ ကျော်သွားရန်",
+    "home": "Hack N Klick Tech ပင်မစာမျက်နှာ"
   },
   "hero": {
-    "eyebrow": "Engineering collective · Yangon, Myanmar",
+    "eyebrow": "ရန်ကုန်မြို့ နည်းပညာ အင်ဂျင်နီယာအဖွဲ့",
     "title": "သင့် IT အလွှာတိုင်းအတွက် အင်ဂျင်နီယာအဖွဲ့တစ်ဖွဲ့တည်း။",
-    "subtitle": "Hack N Klick Tech သည် ရန်ကုန်အခြေစိုက် အင်ဂျင်နီယာအဖွဲ့ဖြစ်ပြီး Hardware၊ Infrastructure၊ ဆက်သွယ်ရေးနှင့် Software များကို ရန်ကုန်နှင့် မြန်မာနိုင်ငံတစ်ဝန်း နေရာတွင်ရော အွန်လိုင်းမှပါ ဝန်ဆောင်မှုပေးပါသည်။",
-    "ctaQuote": "ဝန်ဆောင်မှု / ဈေးနှုန်း တောင်းခံရန်",
-    "ctaBook": "Demo နှင့် အကြံပေးဆွေးနွေးရန်",
+    "subtitle": "Hardware၊ Fiber Network၊ ဆက်သွယ်ရေးနှင့် Software များကို ရန်ကုန်နှင့် မြန်မာနိုင်ငံတစ်ဝန်း နေရာတွင်ရော အွန်လိုင်းမှပါ တာဝန်ယူ တည်ဆောက်ပေးပါသည်။",
+    "ctaQuote": "ဈေးနှုန်းနှင့် ဝန်ဆောင်မှု တောင်းခံရန်",
+    "ctaBook": "Demo နှင့် ဆွေးနွေးမှု ကြိုတင်မှာရန်",
     "highlights": {
-      "onsiteRemote": "တိုက်ရိုက်နှင့် အွန်လိုင်း ဝန်ဆောင်မှု",
-      "doorToDoor": "အိမ်ရှေ့အရောက် ဝန်ဆောင်မှု",
-      "b2b": "စီမံကိန်းနှင့် တင်ဒါ ဝန်ဆောင်မှု",
-      "softwareTraining": "Software ရေးသားခြင်းနှင့် သင်တန်း"
+      "onsiteRemote": "နေရာတွင်နှင့် အွန်လိုင်း",
+      "doorToDoor": "အိမ်ရှေ့အရောက် စေလွှတ်မှု",
+      "b2b": "B2B စီမံကိန်းနှင့် တင်ဒါ",
+      "softwareTraining": "Software နှင့် သင်တန်း"
     },
-    "panelTitle": "Coverage map",
-    "panelStatus": "Taking new projects",
+    "panelTitle": "စနစ်ပိုင်း လက်တွေ့ပြသမှု",
+    "panelStatus": "စီမံကိန်းအသစ်များ လက်ခံနေပါသည်",
     "pillars": {
       "hardware": "Hardware",
       "infrastructure": "Infrastructure",
@@ -43,21 +46,46 @@
       "field": "On-Site / Remote IT"
     },
     "pillarsDesc": {
-      "hardware": "Workstations, servers, repairs",
-      "infrastructure": "Networks, fiber, CCTV",
-      "telecom": "PABX, VoIP, intercoms",
-      "software": "Custom apps & automation",
-      "field": "Dispatch & online support"
+      "hardware": "Workstation နှင့် Server ပြုပြင်တပ်ဆင်မှု",
+      "infrastructure": "Network၊ Fiber Optic နှင့် CCTV",
+      "telecom": "PABX၊ VoIP နှင့် Intercom စနစ်",
+      "software": "လုပ်ငန်းသုံး Web App နှင့် Automation",
+      "field": "ကွင်းဆင်းနှင့် အွန်လိုင်း ကူညီမှု"
+    },
+    "console": {
+      "label": "HK Tech အင်ဂျင်နီယာ ကွန်ဆိုးလ်",
+      "pause": "ခေတ္တရပ်ရန်",
+      "play": "ပြန်လည်စတင်ရန်",
+      "paused": "ရပ်ထားသည်",
+      "live": "တိုက်ရိုက်",
+      "tabs": {
+        "network": "network.yml",
+        "software": "deploy.ts",
+        "telecom": "sip-pbx.conf"
+      },
+      "hint": "ဝန်ဆောင်မှု ကဏ္ဍအလိုက် ကျွန်ုပ်တို့ တည်ဆောက်ပေးသည့် နည်းပညာဖွဲ့စည်းပုံ နမူနာများကို ရွေးချယ်ကြည့်ရှုနိုင်ပါသည်။"
     }
   },
   "services": {
-    "eyebrow": "What we do",
-    "title": "Full-stack IT services, one accountable team",
-    "subtitle": "From a single office router to a multi-site tender — pick a service and tell us what you need. We reply with a clear plan and quote.",
-    "filtersLabel": "Filter services by category",
+    "eyebrow": "ဝန်ဆောင်မှု ကဏ္ဍ",
+    "title": "IT ဝန်ဆောင်မှု အပြည့်အစုံကို တာဝန်ခံအဖွဲ့တစ်ဖွဲ့တည်းမှ",
+    "subtitle": "ရုံးသုံး Router တစ်လုံးမှသည် နေရာစုံ IT တင်ဒါစီမံကိန်းကြီးများအထိ လိုအပ်သည့် ဝန်ဆောင်မှုကို ရွေးချယ်တောင်းခံပါ။",
+    "pipeline": {
+      "title": "လိုအပ်ချက်မှသည် စနစ်တကျ တည်ဆောက်မှုဆီသို့",
+      "subtitle": "ကဏ္ဍတစ်ခုချင်းစီအတွက် ကျွန်ုပ်တို့၏ စစ်ဆေးတည်ဆောက်ပုံ အဆင့်ဆင့်ကို ကုဒ်နှင့် ဖွဲ့စည်းပုံ နမူနာဖြင့် ကြည့်ရှုနိုင်ပါသည်။",
+      "modesLabel": "နည်းပညာ နမူနာ ရွေးရန်",
+      "inputLabel": "လုပ်ငန်း လိုအပ်ချက်",
+      "outputLabel": "တည်ဆောက်မည့် စနစ်",
+      "modes": {
+        "network": "Network နှင့် Fiber",
+        "software": "Software နှင့် API",
+        "telecom": "PABX နှင့် CCTV"
+      }
+    },
+    "filtersLabel": "ဝန်ဆောင်မှု အမျိုးအစား ရွေးရန်",
     "filters": {
       "all": "အားလုံး",
-      "infrastructure": "အခြေခံအဆောက်အအုံနှင့် ဆက်သွယ်ရေး",
+      "infrastructure": "Network နှင့် ဆက်သွယ်ရေး",
       "security": "လုံခြုံရေးနှင့် Hardware",
       "software": "Software နှင့် သင်တန်း",
       "projects": "စီမံကိန်းနှင့် အကြံပေး"
@@ -66,96 +94,96 @@
     "items": {
       "networking": {
         "title": "Network ဖြေရှင်းချက်များ",
-        "description": "LAN/WAN design, enterprise Wi-Fi, structured cabling and firewall configuration."
+        "description": "LAN/WAN ဒီဇိုင်းဆွဲခြင်း၊ Enterprise Wi-Fi၊ ကြိုးသွယ်တန်းခြင်းနှင့် Firewall ချိန်ညှိတပ်ဆင်ခြင်း။"
       },
       "fiber": {
         "title": "Fiber Optic တပ်ဆင်ခြင်း",
-        "description": "Fusion splicing, OTDR testing, backbone cabling and ongoing maintenance."
+        "description": "Fusion Splicing ဆက်ခြင်း၊ OTDR ဖြင့် စမ်းသပ်စစ်ဆေးခြင်း၊ Backbone ကြိုးသွယ်ခြင်းနှင့် ထိန်းသိမ်းခြင်း။"
       },
       "pabx": {
         "title": "PABX နှင့် IP ဆက်သွယ်ရေး",
-        "description": "VoIP and IP-PBX setup, intercom systems and complete office telephony."
+        "description": "VoIP နှင့် IP-PBX တပ်ဆင်ခြင်း၊ Intercom စနစ်များနှင့် ရုံးသုံးဖုန်းဆက်သွယ်ရေး အပြည့်အစုံ။"
       },
       "cctv": {
         "title": "CCTV နှင့် စောင့်ကြည့်ရေး",
-        "description": "IP and analog camera installation, NVR setup and remote mobile viewing."
+        "description": "IP နှင့် Analog ကင်မရာ တပ်ဆင်ခြင်း၊ NVR ချိန်ညှိခြင်းနှင့် ဖုန်းမှ အဝေးထိန်းကြည့်ရှုမှု စနစ်။"
       },
       "software": {
         "title": "Software ဖန်တီးရေးသားခြင်း",
-        "description": "Custom web and business apps, workflow automation and system integration."
+        "description": "လုပ်ငန်းသုံး Web App များ၊ Workflow Automation နှင့် စနစ်အချင်းချင်း ချိတ်ဆက်ရေးသားခြင်း။"
       },
       "hardware": {
-        "title": "Hardware ရောင်းချခြင်းနှင့် ပြုပြင်ထိန်းသိမ်းခြင်း",
-        "description": "Workstations, servers, troubleshooting and hardware upgrades."
+        "title": "Hardware ပံ့ပိုးမှုနှင့် ပြုပြင်ခြင်း",
+        "description": "Workstation နှင့် Server များ ရောင်းချပံ့ပိုးခြင်း၊ စစ်ဆေးပြုပြင်ခြင်းနှင့် အဆင့်မြှင့်တင်ခြင်း။"
       },
       "onsite": {
-        "title": "အိမ်ရှေ့အရောက်နှင့် နေရာတွင် ဝန်ဆောင်မှု",
-        "description": "Rapid field technician dispatch to your door across Yangon."
+        "title": "အိမ်ရှေ့အရောက် နေရာတွင် ဝန်ဆောင်မှု",
+        "description": "ရန်ကုန်မြို့တွင်း သင့်ရုံးခန်း သို့မဟုတ် အိမ်တိုင်ရာရောက် နည်းပညာရှင် အမြန်စေလွှတ်ပေးခြင်း။"
       },
       "remote": {
         "title": "အွန်လိုင်း နည်းပညာ ကူညီမှု",
-        "description": "Fast online troubleshooting plus server and software diagnostics."
+        "description": "အွန်လိုင်းမှ အမြန်စစ်ဆေးဖြေရှင်းပေးခြင်းနှင့် Server / Software အမှားရှာဖွေပြုပြင်ခြင်း။"
       },
       "consulting": {
         "title": "နည်းပညာ အကြံပေးခြင်း",
-        "description": "IT architecture planning, system audits and digital transformation roadmaps."
+        "description": "IT ဗိသုကာစနစ် စီမံကိန်းချမှတ်ခြင်း၊ စနစ်စစ်ဆေးမှု (Audit) နှင့် ဒစ်ဂျစ်တယ်အသွင်ကူးပြောင်းမှု လမ်းညွှန်။"
       },
       "projects": {
-        "title": "စီမံကိန်းအကောင်အထည်ဖော်ခြင်းနှင့် IT တင်ဒါ",
-        "description": "Turnkey project execution, BOQ / RFP preparation and B2B or government tender support."
+        "title": "စီမံကိန်းအကောင်အထည်ဖော်မှုနှင့် IT တင်ဒါ",
+        "description": "Turnkey စီမံကိန်းများ၊ BOQ / RFP ပြင်ဆင်ခြင်းနှင့် B2B သို့မဟုတ် အစိုးရတင်ဒါ ပံ့ပိုးမှု။"
       },
       "installation": {
-        "title": "တပ်ဆင်ခြင်းနှင့် စတင်အသုံးပြုနိုင်အောင် ပြင်ဆင်ခြင်း",
-        "description": "End-to-end physical and software setup, tested and handed over."
+        "title": "တပ်ဆင်ခြင်းနှင့် စနစ်လွှဲပြောင်းခြင်း",
+        "description": "စက်ပစ္စည်းနှင့် Software အစအဆုံး တပ်ဆင်စမ်းသပ်ပြီး မှတ်တမ်းအပြည့်အစုံဖြင့် လွှဲပြောင်းပေးခြင်း။"
       },
       "training": {
         "title": "IT သင်တန်းနှင့် Workshop",
-        "description": "Practical team training in coding, networking and system administration."
+        "description": "Coding၊ Networking နှင့် System Administration တို့ကို လုပ်ငန်းခွင်သုံး လက်တွေ့သင်ကြားပေးခြင်း။"
       }
     }
   },
   "engagement": {
-    "eyebrow": "How we work",
-    "title": "Engagement models that fit your operation",
-    "subtitle": "Choose the level of involvement that matches your team, budget and timeline.",
+    "eyebrow": "ပူးပေါင်းဆောင်ရွက်မှု ပုံစံ",
+    "title": "သင့်လုပ်ငန်းနှင့် ကိုက်ညီမည့် ဝန်ဆောင်မှုပုံစံများ",
+    "subtitle": "သင့်အဖွဲ့အစည်း၏ လိုအပ်ချက်၊ ဘတ်ဂျက်နှင့် အချိန်ဇယားအလိုက် ရွေးချယ်နိုင်ပါသည်။",
     "items": {
       "door": {
         "title": "အိမ်ရှေ့အရောက် စေလွှတ်ဝန်ဆောင်မှု",
-        "description": "A technician is sent to your location for repairs, installs and quick fixes."
+        "description": "ပြုပြင်တပ်ဆင်မှုနှင့် အရေးပေါ်ဖြေရှင်းမှုများအတွက် သင့်နေရာသို့ နည်းပညာရှင် တိုက်ရိုက်စေလွှတ်ပေးပါသည်။"
       },
       "sla": {
         "title": "နေရာတွင်နှင့် အွန်လိုင်း SLA",
-        "description": "Agreed response times with a mix of remote monitoring and on-site visits."
+        "description": "သဘောတူထားသည့် တုံ့ပြန်ချိန်အတွင်း အွန်လိုင်းစောင့်ကြည့်မှုနှင့် နေရာအရောက် ဝန်ဆောင်မှု ပေါင်းစပ်ပေးပါသည်။"
       },
       "turnkey": {
         "title": "Turnkey စီမံကိန်းနှင့် တင်ဒါ",
-        "description": "We scope, quote, deliver and hand over — including BOQ and tender documents."
+        "description": "BOQ နှင့် တင်ဒါစာရွက်စာတမ်းများ အပါအဝင် စီမံကိန်းအစအဆုံး တွက်ချက်တည်ဆောက် လွှဲပြောင်းပေးပါသည်။"
       },
       "consult": {
-        "title": "တစ်ဦးချင်း / ကော်ပိုရိတ် အကြံပေးခြင်း",
-        "description": "Architecture reviews, audits and advice for individuals and organizations."
+        "title": "တစ်ဦးချင်း / ကော်ပိုရိတ် အကြံပေး",
+        "description": "လူပုဂ္ဂိုလ်နှင့် အဖွဲ့အစည်းများအတွက် စနစ်ဗိသုကာ သုံးသပ်ခြင်း၊ Audit ပြုလုပ်ခြင်းနှင့် နည်းပညာအကြံပေးခြင်း။"
       }
     }
   },
   "team": {
-    "eyebrow": "The engineers",
+    "eyebrow": "တာဝန်ခံ အင်ဂျင်နီယာများ",
     "title": "ကျွန်ုပ်တို့၏ နည်းပညာ အင်ဂျင်နီယာများ",
-    "subtitle": "Four core pillars, each with a named owner — so you always know who is accountable for your project.",
+    "subtitle": "အဓိက ကဏ္ဍ (၄) ခုစီတိုင်းတွင် တာဝန်ခံအင်ဂျင်နီယာ တစ်ဦးစီ ရှိသောကြောင့် သင့်စီမံကိန်းအတွက် မည်သူတာဝန်ယူကြောင်း အမြဲရှင်းလင်းစွာ သိရှိနိုင်ပါသည်။",
     "accountableFor": "တာဝန်ယူသည့် ကဏ္ဍများ",
-    "coreSkills": "Core tech & skills",
-    "photoAlt": "Portrait of {name}"
+    "coreSkills": "အဓိက နည်းပညာများ",
+    "photoAlt": "{name} ၏ ဓာတ်ပုံ"
   },
   "form": {
-    "eyebrow": "Get in touch",
-    "title": "Request a service, quote or demo",
-    "subtitle": "Tell us what you need. An engineer will contact you — usually the same business day.",
-    "tabsLabel": "Form type",
+    "eyebrow": "ဆက်သွယ်မေးမြန်းရန်",
+    "title": "ဝန်ဆောင်မှု၊ ဈေးနှုန်း သို့မဟုတ် Demo တောင်းခံရန်",
+    "subtitle": "လိုအပ်ချက်ကို ရေးသားပေးပို့ပါ။ အလုပ်ချိန်တစ်ရက်အတွင်း အင်ဂျင်နီယာတစ်ဦးမှ ပြန်လည်ဆက်သွယ်ပေးပါမည်။",
+    "tabsLabel": "ဖောင်အမျိုးအစား",
     "tabs": {
-      "service": "ဝန်ဆောင်မှု / စီမံကိန်း / တင်ဒါ စုံစမ်းမေးမြန်းမှု",
+      "service": "ဝန်ဆောင်မှု / စီမံကိန်း / တင်ဒါ စုံစမ်းရန်",
       "booking": "Demo / နည်းပညာ အကြံပေး ကြိုတင်မှာရန်"
     },
-    "requestedService": "Requested service",
-    "clearService": "Clear",
+    "requestedService": "ရွေးချယ်ထားသော ဝန်ဆောင်မှု",
+    "clearService": "ဖယ်ရှားရန်",
     "fields": {
       "name": "အမည်အပြည့်အစုံ",
       "phone": "ဖုန်းနံပါတ်",
@@ -163,24 +191,24 @@
       "company": "ကုမ္ပဏီ / အဖွဲ့အစည်း",
       "location": "မြို့နယ် / တည်နေရာ",
       "topics": "လိုအပ်ချက် ခေါင်းစဉ်များ",
-      "topicsHint": "Select at least one",
+      "topicsHint": "အနည်းဆုံး တစ်ခု ရွေးချယ်ပါ",
       "mode": "ဝန်ဆောင်မှု ပေးပို့ပုံ",
-      "consultType": "Consultation type",
-      "date": "Preferred date",
-      "slot": "Preferred time slot",
-      "format": "Meeting format",
+      "consultType": "ဆွေးနွေးမှု အမျိုးအစား",
+      "date": "နှစ်သက်ရာ နေ့စွဲ",
+      "slot": "နှစ်သက်ရာ အချိန်ပိုင်း",
+      "format": "တွေ့ဆုံမည့် ပုံစံ",
       "message": "စီမံကိန်း / လိုအပ်ချက် အသေးစိတ်"
     },
     "placeholders": {
-      "name": "e.g. Aung Aung",
-      "phone": "09xxxxxxxxx or +959xxxxxxxxx",
+      "name": "ဥပမာ - အောင်အောင်",
+      "phone": "09xxxxxxxxx သို့မဟုတ် +959xxxxxxxxx",
       "email": "name@company.com",
-      "company": "Optional",
-      "location": "Mayangone, Yangon",
-      "message": "Describe what you need: number of sites or users, current setup, timeline, budget range…"
+      "company": "ထည့်သွင်းနိုင်သည်",
+      "location": "မရမ်းကုန်းမြို့နယ်၊ ရန်ကုန်",
+      "message": "နေရာအရေအတွက်၊ အသုံးပြုသူအရေအတွက်၊ လက်ရှိစနစ်နှင့် အချိန်ဇယားတို့ကို ဖော်ပြပေးပါ…"
     },
-    "optional": "optional",
-    "required": "required",
+    "optional": "မထည့်လည်းရသည်",
+    "required": "လိုအပ်သည်",
     "topics": {
       "consulting": "နည်းပညာ အကြံပေး",
       "cctv": "CCTV တပ်ဆင်ခြင်း",
@@ -189,7 +217,7 @@
       "pabx": "PABX / IP ဆက်သွယ်ရေး",
       "software": "Software ဖန်တီးခြင်း",
       "hardware": "Hardware နှင့် ပြုပြင်ခြင်း",
-      "onsite": "အိမ်ရှေ့အရောက် / နေရာတွင် ပံ့ပိုးမှု",
+      "onsite": "အိမ်ရှေ့အရောက် / နေရာတွင်",
       "remote": "အွန်လိုင်း ပံ့ပိုးမှု",
       "tender": "စီမံကိန်း / တင်ဒါ",
       "training": "IT သင်တန်း",
@@ -202,96 +230,96 @@
       "unsure": "မသေချာသေးပါ"
     },
     "consultTypes": {
-      "demo": "Live Product / System Demo",
-      "architecture": "Architecture / IT Consulting",
-      "survey": "Site Survey Request"
+      "demo": "Product / စနစ် Demo ကြည့်ရှုရန်",
+      "architecture": "IT ဗိသုကာ အကြံပေးဆွေးနွေးရန်",
+      "survey": "နေရာကွင်းဆင်း စစ်ဆေးရန်"
     },
     "slots": {
-      "morning": "Morning 9AM-12PM",
-      "afternoon": "Afternoon 1PM-4PM",
-      "evening": "Evening 4PM-6PM"
+      "morning": "နံနက် ၉ နာရီ မှ ၁၂ နာရီ",
+      "afternoon": "နေ့လယ် ၁ နာရီ မှ ၄ နာရီ",
+      "evening": "ညနေ ၄ နာရီ မှ ၆ နာရီ"
     },
     "formats": {
-      "onsite": "On-Site Visit",
-      "video": "Online Video Call",
-      "phone": "Phone Call"
+      "onsite": "နေရာတွင် တွေ့ဆုံရန်",
+      "video": "အွန်လိုင်း Video Call",
+      "phone": "ဖုန်းဖြင့် ဆွေးနွေးရန်"
     },
     "errors": {
-      "name": "Please enter your full name.",
-      "phoneRequired": "Please enter your phone number.",
-      "phoneInvalid": "Enter a valid Myanmar mobile number, e.g. 09786579514 or +959786579514.",
-      "emailInvalid": "Please enter a valid email address.",
-      "topics": "Select at least one requirement topic.",
-      "mode": "Please choose a service delivery mode.",
-      "message": "Please describe your project or requirement.",
-      "consultType": "Please choose a consultation type.",
-      "date": "Please choose a preferred date (today or later).",
-      "slot": "Please choose a time slot.",
-      "format": "Please choose a meeting format.",
-      "fixErrors": "Please fix the highlighted fields and try again."
+      "name": "သင့်အမည်အပြည့်အစုံကို ထည့်သွင်းပါ။",
+      "phoneRequired": "ဖုန်းနံပါတ်ကို ထည့်သွင်းပါ။",
+      "phoneInvalid": "မှန်ကန်သော မြန်မာဖုန်းနံပါတ် ထည့်ပါ (ဥပမာ 09786579514 သို့မဟုတ် +959786579514)။",
+      "emailInvalid": "မှန်ကန်သော အီးမေးလ်လိပ်စာ ထည့်သွင်းပါ။",
+      "topics": "လိုအပ်ချက် ခေါင်းစဉ် အနည်းဆုံး တစ်ခု ရွေးချယ်ပါ။",
+      "mode": "ဝန်ဆောင်မှု ပေးပို့ပုံကို ရွေးချယ်ပါ။",
+      "message": "စီမံကိန်း သို့မဟုတ် လိုအပ်ချက် အသေးစိတ်ကို ရေးသားပါ။",
+      "consultType": "ဆွေးနွေးမှု အမျိုးအစားကို ရွေးချယ်ပါ။",
+      "date": "ယနေ့ သို့မဟုတ် နောင်လာမည့် နေ့စွဲကို ရွေးချယ်ပါ။",
+      "slot": "အချိန်ပိုင်းကို ရွေးချယ်ပါ။",
+      "format": "တွေ့ဆုံမည့် ပုံစံကို ရွေးချယ်ပါ။",
+      "fixErrors": "နီရဲပြထားသည့် အကွက်များကို ပြင်ဆင်ပြီး ထပ်မံပေးပို့ပါ။"
     },
     "submitService": "တောင်းဆိုမှု ပို့ရန်",
-    "submitBooking": "Book consultation",
+    "submitBooking": "ရက်ချိန်း ကြိုတင်မှာရန်",
     "submitting": "ပို့နေသည်…",
-    "privacy": "We only use your details to respond to this request.",
+    "privacy": "သင့်အချက်အလက်များကို ဤတောင်းဆိုမှုအား ပြန်လည်ဖြေကြားရန်အတွက်သာ အသုံးပြုပါမည်။",
     "success": {
-      "title": "Request received — thank you!",
-      "description": "An HK Tech engineer will contact you on the number you provided. For anything urgent, call us directly.",
-      "summary": "Your submission",
-      "newRequest": "Send another request"
+      "title": "တောင်းဆိုမှု လက်ခံရရှိပါပြီ။ ကျေးဇူးတင်ပါသည်။",
+      "description": "HK Tech အင်ဂျင်နီယာမှ သင်ပေးထားသော ဖုန်းနံပါတ်သို့ ဆက်သွယ်ပေးပါမည်။ အရေးကြီးကိစ္စအတွက် တိုက်ရိုက်ဖုန်းခေါ်ဆိုနိုင်ပါသည်။",
+      "summary": "ပေးပို့ထားသော အချက်အလက်များ",
+      "newRequest": "နောက်ထပ် တောင်းဆိုမှု ပို့ရန်"
     },
     "fallback": {
-      "title": "Almost there — please contact us directly",
-      "description": "Online submission isn't available right now, so your request has not been sent yet. Reach us directly with the details below and we'll respond quickly.",
-      "errorDescription": "We couldn't send your request online just now. Nothing was lost — please contact us directly with the details below.",
-      "callUs": "Call {phone}",
-      "emailUs": "Email us this request",
-      "copy": "Copy summary",
-      "copied": "Copied!",
-      "back": "Edit request"
+      "title": "တိုက်ရိုက် ဆက်သွယ်ပေးပို့ရန်",
+      "description": "အွန်လိုင်းမှ ပေးပို့မှု စနစ်အား ယာယီချိတ်ဆက်မရသေးပါ။ အောက်ပါအချက်အလက်များဖြင့် တိုက်ရိုက်ဖုန်းခေါ် သို့မဟုတ် အီးမေးလ်ပို့နိုင်ပါသည်။",
+      "errorDescription": "ယခုအချိန်တွင် အွန်လိုင်းမှ ပေးပို့၍ မရသေးပါ။ အချက်အလက်များ မပျောက်ဆုံးပါ။ အောက်ပါခလုတ်များဖြင့် တိုက်ရိုက်ဆက်သွယ်နိုင်ပါသည်။",
+      "callUs": "{phone} သို့ ခေါ်ဆိုရန်",
+      "emailUs": "အီးမေးလ်ဖြင့် ပေးပို့ရန်",
+      "copy": "အကျဉ်းချုပ် ကူးယူရန်",
+      "copied": "ကူးယူပြီးပါပြီ",
+      "back": "ပြန်လည်ပြင်ဆင်ရန်"
     },
     "summary": {
-      "type": "Type",
-      "typeService": "Service request",
-      "typeBooking": "Demo / consulting booking",
-      "name": "Name",
-      "phone": "Phone",
-      "email": "Email",
-      "company": "Company",
-      "location": "Location",
-      "service": "Service",
-      "topics": "Topics",
-      "mode": "Delivery",
-      "consultType": "Consultation",
-      "schedule": "Schedule",
-      "format": "Format",
-      "message": "Details"
+      "type": "အမျိုးအစား",
+      "typeService": "ဝန်ဆောင်မှု တောင်းဆိုမှု",
+      "typeBooking": "Demo / အကြံပေး ရက်ချိန်း",
+      "name": "အမည်",
+      "phone": "ဖုန်း",
+      "email": "အီးမေးလ်",
+      "company": "ကုမ္ပဏီ",
+      "location": "တည်နေရာ",
+      "service": "ဝန်ဆောင်မှု",
+      "topics": "ခေါင်းစဉ်များ",
+      "mode": "ပေးပို့ပုံ",
+      "consultType": "ဆွေးနွေးမှု",
+      "schedule": "အချိန်ဇယား",
+      "format": "တွေ့ဆုံပုံစံ",
+      "message": "အသေးစိတ်"
     }
   },
   "contact": {
-    "eyebrow": "Contact",
-    "title": "Visit or reach us directly",
-    "subtitle": "Based in Mayangone Township, Yangon — serving clients across Myanmar.",
-    "addressLabel": "လိပ်စာ",
-    "phoneLabel": "ဖုန်း",
+    "eyebrow": "တည်နေရာနှင့် ဆက်သွယ်ရန်",
+    "title": "ရုံးခန်းသို့ လာရောက်ရန် သို့မဟုတ် တိုက်ရိုက်ဆက်သွယ်ရန်",
+    "subtitle": "အမှတ် ၂၀၊ သာယာအေး ၃ လမ်း၊ မရမ်းကုန်းမြို့နယ်၊ ရန်ကုန်မြို့။ မြန်မာနိုင်ငံတစ်ဝန်း ဝန်ဆောင်မှုပေးပါသည်။",
+    "addressLabel": "ရုံးလိပ်စာ",
+    "phoneLabel": "ဖုန်းနံပါတ်",
     "emailLabel": "အီးမေးလ်",
-    "openMap": "Open in Google Maps",
-    "mapTitle": "Map of Mayangone Township, Yangon",
-    "callNow": "Call now",
-    "sendEmail": "Send email"
+    "openMap": "Google Maps တွင် ကြည့်ရန်",
+    "mapTitle": "မရမ်းကုန်းမြို့နယ်၊ ရန်ကုန်မြို့ မြေပုံ",
+    "callNow": "ယခု ဖုန်းခေါ်ရန်",
+    "sendEmail": "အီးမေးလ် ပို့ရန်"
   },
   "footer": {
     "quickLinks": "အမြန်လင့်ခ်များ",
-    "contactTitle": "Contact",
-    "about": "A Yangon-based group of technology engineers delivering IT infrastructure, telecom, software, field support, project tenders and training.",
-    "rights": "မူပိုင်ခွင့်အားလုံး ကာကွယ်ထားသည်။",
-    "note": "Available in English and Burmese. Light and dark themes follow your device — switch anytime from the top bar.",
-    "backToTop": "Back to top"
+    "contactTitle": "ဆက်သွယ်ရန်",
+    "about": "ရန်ကုန်အခြေစိုက် နည်းပညာအင်ဂျင်နီယာအဖွဲ့ဖြစ်ပြီး IT Infrastructure၊ ဆက်သွယ်ရေး၊ Software၊ ကွင်းဆင်းပံ့ပိုးမှု၊ တင်ဒါစီမံကိန်းနှင့် သင်တန်းများ ဝန်ဆောင်မှုပေးပါသည်။",
+    "rights": "မူပိုင်ခွင့်အားလုံး ထိန်းသိမ်းထားသည်။",
+    "note": "မြန်မာဘာသာနှင့် အင်္ဂလိပ်ဘာသာ နှစ်မျိုးလုံးဖြင့် ကြည့်ရှုနိုင်ပြီး အလင်း / အမှောင် ပုံစံကို ထိပ်ဘားမှ ပြောင်းလဲနိုင်ပါသည်။",
+    "backToTop": "အပေါ်သို့ ပြန်သွားရန်"
   },
   "mobileBar": {
-    "label": "Quick actions",
-    "call": "ခေါ်ရန်",
-    "inquiry": "Inquiry",
-    "book": "Book"
+    "label": "အမြန်လုပ်ဆောင်ချက်များ",
+    "call": "ဖုန်းခေါ်",
+    "inquiry": "မေးမြန်းရန်",
+    "book": "ရက်ချိန်း"
   }
 }

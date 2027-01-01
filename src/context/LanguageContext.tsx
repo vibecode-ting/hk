@@ -18,7 +18,7 @@ function initialLocale(): Locale {
   } catch {
     /* storage unavailable */
   }
-  return "en"; // default language
+  return "mm"; // Burmese-first default; English is fallback
 }
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
@@ -33,9 +33,10 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
-  // Keep <html lang> in sync (drives the Burmese font stack in index.css).
+  // Keep <html lang> and document title in sync with the active language.
   useEffect(() => {
     document.documentElement.lang = locale === "mm" ? "my" : "en";
+    document.title = translate(locale, "meta.title");
   }, [locale]);
 
   const value = useMemo<LanguageContextValue>(

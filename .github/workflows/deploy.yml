@@ -50,9 +50,6 @@ jobs:
         run: npm run build
         env:
           VITE_BASE: ${{ steps.base.outputs.base }}
-          # Set as a repository *variable* (Settings → Secrets and variables → Actions → Variables).
-          # A repository secret with the same name is used as a fallback.
-          VITE_TELEGRAM_WORKER_URL: ${{ vars.VITE_TELEGRAM_WORKER_URL || secrets.VITE_TELEGRAM_WORKER_URL }}
 
       - uses: actions/configure-pages@v5
 
@@ -69,3 +66,10 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+      - name: Notify Telegram
+        if: success()
+        run: |
+          curl -s -X POST https://api.telegram.org/bot${{ secrets.TELEGRAM_BOT_TOKEN }}/sendMessage \
+            -H "Content-Type: application/json" \
+            -d "{\"chat_id\": \"${{ secrets.TELEGRAM_CHAT_ID }}\", \"text\": \"✅ Deployed: ${{ github.repository }}\n${{ steps.deployment.outputs.page_url }}\"}"
