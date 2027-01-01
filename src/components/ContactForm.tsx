@@ -132,6 +132,7 @@ export function ContactForm() {
   const [submitting, setSubmitting] = useState(false);
   const [phase, setPhase] = useState<Phase>({ kind: "editing" });
   const [copied, setCopied] = useState(false);
+  const [showAdvanced, setShowAdvanced] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
   const resultRef = useRef<HTMLDivElement>(null);
 
@@ -401,56 +402,62 @@ export function ContactForm() {
             />
             <ErrorMsg k="phone" />
           </div>
-
-          <div>
-            <label htmlFor="f-email" className="field-label">
-              {t("form.fields.email")} <span className="font-normal text-ink-muted">({t("form.optional")})</span>
-            </label>
-            <input
-              id="f-email"
-              type="email"
-              autoComplete="email"
-              value={values.email}
-              onChange={(e) => set("email", e.target.value)}
-              onBlur={touch("email")}
-              placeholder={t("form.placeholders.email")}
-              className={inputCls("email")}
-              {...errorProps("email")}
-            />
-            <ErrorMsg k="email" />
-          </div>
-
-          <div>
-            <label htmlFor="f-company" className="field-label">
-              {t("form.fields.company")} <span className="font-normal text-ink-muted">({t("form.optional")})</span>
-            </label>
-            <input
-              id="f-company"
-              type="text"
-              autoComplete="organization"
-              value={values.company}
-              onChange={(e) => set("company", e.target.value)}
-              placeholder={t("form.placeholders.company")}
-              className="field-input"
-            />
-            <p className="field-helper" aria-hidden="true" />
-          </div>
-
-          <div className="sm:col-span-2">
-            <label htmlFor="f-location" className="field-label">
-              {t("form.fields.location")} <span className="font-normal text-ink-muted">({t("form.optional")})</span>
-            </label>
-            <input
-              id="f-location"
-              type="text"
-              autoComplete="address-level2"
-              value={values.location}
-              onChange={(e) => set("location", e.target.value)}
-              placeholder={t("form.placeholders.location")}
-              className="field-input"
-            />
-          </div>
         </div>
+
+        <details className="space-y-4 rounded-[6px] border border-rule-2 bg-paper-2 open:pb-5" open={showAdvanced} onToggle={(e) => setShowAdvanced((e.target as HTMLDetailsElement).open)}>
+          <summary className="cursor-pointer select-none px-4 py-3 text-sm font-medium text-ink hover:text-accent">
+            {t("form.moreDetails")}
+          </summary>
+          <div className="space-y-4 px-4">
+            <div>
+              <label htmlFor="f-email" className="field-label">
+                {t("form.fields.email")}
+              </label>
+              <input
+                id="f-email"
+                type="email"
+                autoComplete="email"
+                value={values.email}
+                onChange={(e) => set("email", e.target.value)}
+                onBlur={touch("email")}
+                placeholder={t("form.placeholders.email")}
+                className={inputCls("email")}
+                {...errorProps("email")}
+              />
+              <ErrorMsg k="email" />
+            </div>
+
+            <div>
+              <label htmlFor="f-company" className="field-label">
+                {t("form.fields.company")}
+              </label>
+              <input
+                id="f-company"
+                type="text"
+                autoComplete="organization"
+                value={values.company}
+                onChange={(e) => set("company", e.target.value)}
+                placeholder={t("form.placeholders.company")}
+                className="field-input"
+              />
+            </div>
+
+            <div>
+              <label htmlFor="f-location" className="field-label">
+                {t("form.fields.location")}
+              </label>
+              <input
+                id="f-location"
+                type="text"
+                autoComplete="address-level2"
+                value={values.location}
+                onChange={(e) => set("location", e.target.value)}
+                placeholder={t("form.placeholders.location")}
+                className="field-input"
+              />
+            </div>
+          </div>
+        </details>
 
         <fieldset data-invalid={show("topics") ? "true" : undefined} tabIndex={-1} className="outline-none">
           <legend className="field-label">

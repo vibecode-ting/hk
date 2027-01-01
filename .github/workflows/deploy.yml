@@ -70,6 +70,22 @@ jobs:
       - name: Notify Telegram
         if: success()
         run: |
+          COMMIT_MSG=$(git log -1 --pretty=format:'%s')
+          COMMIT_AUTHOR=$(git log -1 --pretty=format:'%an')
+          COMMIT_HASH=$(git log -1 --pretty=format:'%h')
+          CHANGED_FILES=$(git diff-tree --no-commit-id --name-only -r HEAD | head -10 | tr '\n' ', ' | sed 's/,$//')
+          DIFF_STATS=$(git diff-tree --stat --no-commit-id HEAD | tail -1)
+
+          MESSAGE="✅ *Deployed: ${{ github.repository }}*
+
+🌐 ${{ steps.deployment.outputs.page_url }}
+
+📝 *Commit:* \`${COMMIT_HASH}\` by ${COMMIT_AUTHOR}
+${COMMIT_MSG}
+
+📊 *Changes:* ${DIFF_STATS}
+📄 *Files:* ${CHANGED_FILES}"
+
           curl -s -X POST https://api.telegram.org/bot${{ secrets.TELEGRAM_BOT_TOKEN }}/sendMessage \
             -H "Content-Type: application/json" \
-            -d "{\"chat_id\": \"${{ secrets.TELEGRAM_CHAT_ID }}\", \"text\": \"✅ Deployed: ${{ github.repository }}\n${{ steps.deployment.outputs.page_url }}\"}"
+            -d "{\"chat_id\": \"${{ secrets.TELEGRAM_CHAT_ID }}\", \"text\": \"${MESSAGE}\", \"parse_mode\": \"Markdown\"}"

@@ -209,6 +209,7 @@
     },
     "optional": "optional",
     "required": "required",
+    "moreDetails": "More details (optional)",
     "topics": {
       "consulting": "Tech Consulting",
       "cctv": "CCTV Installation",
