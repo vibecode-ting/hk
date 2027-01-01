@@ -3,7 +3,6 @@ import { ArrowRight, CalendarCheck, Pause, Play } from "lucide-react";
 import { useTranslation } from "../hooks/useTranslation";
 import { useInquiry, scrollToId } from "../context/InquiryContext";
 import type { TranslationKey } from "../i18n";
-import { AsciiSignalCanvas } from "./AsciiSignalCanvas";
 
 type SpecId = "network" | "software" | "telecom";
 
@@ -96,8 +95,6 @@ export function Hero() {
       id="top"
       className="relative flex min-h-[min(calc(100dvh-4rem),52rem)] items-center border-b border-rule bg-paper"
     >
-      <AsciiSignalCanvas />
-
       <div className="container relative z-10 py-10 lg:py-12">
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-8">
           {/* Left 5 columns: Display head, single lead, actions, scope strip */}

@@ -1,8 +1,6 @@
 /* Hallmark · shape: Workbench · genre: modern-minimal · theme: Cobalt (deal manual, light+dark) · redesign: full · job: hire · hero: Stage · nav: edge-aligned · footer: mast · imagery: none · signature: interactive code and telemetry console on graphite with live ASCII signal field · axes: light/grotesk-sans/cool · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · weakest: R, dropped decorative hero circuit SVG, pulsing dots, icon-coin tiles, and color-striped team cards in favor of hairline-ruled Cobalt engineering precision */
 /* Hallmark · answered F4 · primary keycap appears once in hero and once as the form submit button; secondary actions use neutral keycaps */
-@import "./tokens.css";
-@import "./base.css" layer(base);
 
 @tailwind base;
 @tailwind components;

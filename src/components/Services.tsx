@@ -4,7 +4,6 @@ import { useTranslation } from "../hooks/useTranslation";
 import { useInquiry } from "../context/InquiryContext";
 import { SERVICE_FILTERS, services, type ServiceFilter } from "../data/services";
 import type { TranslationKey } from "../i18n";
-import { CodePipeline } from "./CodePipeline";
 
 export function Services() {
   const { t } = useTranslation();
@@ -80,8 +79,6 @@ export function Services() {
             );
           })}
         </ul>
-
-        <CodePipeline />
       </div>
     </section>
   );
