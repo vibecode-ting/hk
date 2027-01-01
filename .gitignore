@@ -8,3 +8,7 @@ dist
 .wrangler
 .dev.vars
 *.tsbuildinfo
+
+# Windows download metadata and local brand reference sheets (not deployed)
+*:Zone.Identifier
+public/HACK N KLICK*.png
