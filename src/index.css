@@ -2,6 +2,9 @@
 /* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · weakest: R, dropped decorative hero circuit SVG, pulsing dots, icon-coin tiles, and color-striped team cards in favor of hairline-ruled Cobalt engineering precision */
 /* Hallmark · answered F4 · primary keycap appears once in hero and once as the form submit button; secondary actions use neutral keycaps */
 
+@import "./tokens.css";
+@import "./base.css" layer(base);
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
